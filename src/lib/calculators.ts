@@ -24,7 +24,9 @@ import {
   Flag,
   Footprints,
   Battery,
+  Cable,
   Fuel,
+  Gauge,
   Gem,
   Home,
   LandPlot,
@@ -154,7 +156,10 @@ export type CalculatorListing = {
   href?: string;
   icon: LucideIcon;
   status: CalculatorStatus;
-  /** ISO date (YYYY-MM-DD) when the tool was added. Used for the optional New badge. */
+  /**
+   * Fixed ISO date (YYYY-MM-DD) the tool went live. Drives the New badge and
+   * sitemap lastmod — never `new Date()`, which resets on every build.
+   */
   addedAt: string;
   /**
    * Optional ISO date (YYYY-MM-DD). When set, the tool stays hidden from live
@@ -322,7 +327,7 @@ function palworldBreedingListing(): CalculatorListing {
     href: "/games/palworld-breeding-calculator",
     icon: Gamepad2,
     status: verified ? "live" : "draft",
-    addedAt: new Date().toISOString().slice(0, 10),
+    addedAt: "2026-11-05",
   };
 }
 
@@ -337,7 +342,7 @@ function stateIncomeTaxListing(): CalculatorListing {
     href: "/finance/state-income-tax-calculator",
     icon: Landmark,
     status: live ? "live" : "draft",
-    addedAt: new Date().toISOString().slice(0, 10),
+    addedAt: "2026-11-03",
     reviewedAt: live ? "2026-11-04" : undefined,
   };
 }
@@ -426,7 +431,7 @@ export const CALCULATOR_CATEGORIES: CalculatorCategory[] = [
         href: "/date-time/time-duration-calculator",
         icon: Clock,
         status: "live",
-        addedAt: new Date().toISOString().slice(0, 10),
+        addedAt: "2026-11-02",
         reviewedAt: "2026-11-04",
       },
     ],
@@ -448,7 +453,7 @@ export const CALCULATOR_CATEGORIES: CalculatorCategory[] = [
         href: "/finance/average-price-calculator",
         icon: ChartColumn,
         status: "live",
-        addedAt: new Date().toISOString().slice(0, 10),
+        addedAt: "2026-11-15",
       },
       {
         id: "gold-value",
@@ -459,7 +464,7 @@ export const CALCULATOR_CATEGORIES: CalculatorCategory[] = [
         href: "/finance/gold-value-calculator",
         icon: Gem,
         status: "live",
-        addedAt: new Date().toISOString().slice(0, 10),
+        addedAt: "2026-11-25",
       },
       {
         id: "loan-payment",
@@ -482,7 +487,7 @@ export const CALCULATOR_CATEGORIES: CalculatorCategory[] = [
         href: "/finance/debt-payoff-calculator",
         icon: Scale,
         status: "live",
-        addedAt: new Date().toISOString().slice(0, 10),
+        addedAt: "2026-11-10",
       },
       stateIncomeTaxListing(),
       {
@@ -518,7 +523,7 @@ export const CALCULATOR_CATEGORIES: CalculatorCategory[] = [
         href: "/finance/budget-calculator",
         icon: ClipboardList,
         status: "live",
-        addedAt: new Date().toISOString().slice(0, 10),
+        addedAt: "2026-11-07",
       },
       {
         id: "salary-to-hourly",
@@ -529,7 +534,7 @@ export const CALCULATOR_CATEGORIES: CalculatorCategory[] = [
         href: "/finance/salary-to-hourly-calculator",
         icon: Wallet,
         status: "live",
-        addedAt: new Date().toISOString().slice(0, 10),
+        addedAt: "2026-10-30",
         reviewedAt: "2026-11-04",
       },
       {
@@ -541,7 +546,7 @@ export const CALCULATOR_CATEGORIES: CalculatorCategory[] = [
         href: "/finance/freelance-rate-calculator",
         icon: Briefcase,
         status: "live",
-        addedAt: new Date().toISOString().slice(0, 10),
+        addedAt: "2026-11-10",
       },
       {
         id: "vat-gst",
@@ -552,7 +557,7 @@ export const CALCULATOR_CATEGORIES: CalculatorCategory[] = [
         href: "/finance/vat-gst-calculator",
         icon: Receipt,
         status: "live",
-        addedAt: new Date().toISOString().slice(0, 10),
+        addedAt: "2026-11-07",
       },
       {
         id: "profit-margin",
@@ -563,7 +568,7 @@ export const CALCULATOR_CATEGORIES: CalculatorCategory[] = [
         href: "/finance/profit-margin-calculator",
         icon: ChartColumn,
         status: "live",
-        addedAt: new Date().toISOString().slice(0, 10),
+        addedAt: "2026-11-23",
       },
       {
         id: "zakat",
@@ -574,7 +579,7 @@ export const CALCULATOR_CATEGORIES: CalculatorCategory[] = [
         href: "/finance/zakat-calculator",
         icon: HandCoins,
         status: "live",
-        addedAt: new Date().toISOString().slice(0, 10),
+        addedAt: "2026-11-03",
         reviewedAt: "2026-11-04",
       },
     ],
@@ -621,7 +626,7 @@ export const CALCULATOR_CATEGORIES: CalculatorCategory[] = [
         href: "/health/pace-calculator",
         icon: Timer,
         status: "live",
-        addedAt: new Date().toISOString().slice(0, 10),
+        addedAt: "2026-11-11",
       },
       {
         id: "pace-chart",
@@ -632,7 +637,7 @@ export const CALCULATOR_CATEGORIES: CalculatorCategory[] = [
         href: "/health/pace-chart",
         icon: Table2,
         status: "live",
-        addedAt: new Date().toISOString().slice(0, 10),
+        addedAt: "2026-11-11",
       },
       {
         id: "race-time-predictor",
@@ -643,7 +648,7 @@ export const CALCULATOR_CATEGORIES: CalculatorCategory[] = [
         href: "/health/race-time-predictor",
         icon: Flag,
         status: "live",
-        addedAt: new Date().toISOString().slice(0, 10),
+        addedAt: "2026-11-11",
       },
       {
         id: "steps-to-distance",
@@ -654,7 +659,7 @@ export const CALCULATOR_CATEGORIES: CalculatorCategory[] = [
         href: "/health/steps-to-distance-calculator",
         icon: Footprints,
         status: "live",
-        addedAt: new Date().toISOString().slice(0, 10),
+        addedAt: "2026-11-11",
       },
       {
         id: "ovulation",
@@ -665,7 +670,7 @@ export const CALCULATOR_CATEGORIES: CalculatorCategory[] = [
         href: "/health/ovulation-calculator",
         icon: CalendarDays,
         status: "live",
-        addedAt: new Date().toISOString().slice(0, 10),
+        addedAt: "2026-11-06",
         reviewedAt: new Date().toISOString().slice(0, 10),
       },
       {
@@ -711,7 +716,7 @@ export const CALCULATOR_CATEGORIES: CalculatorCategory[] = [
         href: "/math/grade-calculator",
         icon: ClipboardList,
         status: "live",
-        addedAt: new Date().toISOString().slice(0, 10),
+        addedAt: "2026-11-06",
       },
       {
         id: "average",
@@ -734,7 +739,7 @@ export const CALCULATOR_CATEGORIES: CalculatorCategory[] = [
         href: "/math/average-per-day-calculator",
         icon: ChartColumn,
         status: "live",
-        addedAt: new Date().toISOString().slice(0, 10),
+        addedAt: "2026-10-29",
         reviewedAt: "2026-11-04",
       },
       {
@@ -768,7 +773,7 @@ export const CALCULATOR_CATEGORIES: CalculatorCategory[] = [
     id: "home-energy",
     title: "Home & Energy",
     description:
-      "Room capacity, solar sizing, battery backup, electricity cost, and watts-to-amps conversions.",
+      "Room capacity, solar, battery backup, electricity cost, watts-to-amps, generator sizing, and voltage drop.",
     icon: Home,
     theme: "home",
     calculators: [
@@ -781,7 +786,7 @@ export const CALCULATOR_CATEGORIES: CalculatorCategory[] = [
         href: "/home-energy/btu-calculator",
         icon: Thermometer,
         status: "live",
-        addedAt: new Date().toISOString().slice(0, 10),
+        addedAt: "2026-11-12",
       },
       {
         id: "solar-panel",
@@ -792,7 +797,7 @@ export const CALCULATOR_CATEGORIES: CalculatorCategory[] = [
         href: "/home-energy/solar-panel-calculator",
         icon: Sun,
         status: "live",
-        addedAt: new Date().toISOString().slice(0, 10),
+        addedAt: "2026-11-12",
       },
       {
         id: "battery-backup",
@@ -803,7 +808,7 @@ export const CALCULATOR_CATEGORIES: CalculatorCategory[] = [
         href: "/home-energy/battery-backup-calculator",
         icon: Battery,
         status: "live",
-        addedAt: new Date().toISOString().slice(0, 10),
+        addedAt: "2026-11-13",
       },
       {
         id: "electricity-cost",
@@ -814,7 +819,7 @@ export const CALCULATOR_CATEGORIES: CalculatorCategory[] = [
         href: "/home-energy/electricity-cost-calculator",
         icon: Zap,
         status: "live",
-        addedAt: new Date().toISOString().slice(0, 10),
+        addedAt: "2026-11-13",
       },
       {
         id: "watts-to-amps",
@@ -825,7 +830,29 @@ export const CALCULATOR_CATEGORIES: CalculatorCategory[] = [
         href: "/home-energy/watts-to-amps-calculator",
         icon: Activity,
         status: "live",
-        addedAt: new Date().toISOString().slice(0, 10),
+        addedAt: "2026-11-28",
+      },
+      {
+        id: "generator-size",
+        slug: "generator-size-calculator",
+        name: "Generator Size Calculator",
+        description:
+          "Estimate generator wattage from appliance running and starting loads, with planning margin, kVA and next typical size.",
+        href: "/home-energy/generator-size-calculator",
+        icon: Gauge,
+        status: "live",
+        addedAt: "2026-11-29",
+      },
+      {
+        id: "voltage-drop",
+        slug: "voltage-drop-calculator",
+        name: "Voltage Drop Calculator",
+        description:
+          "Estimate cable voltage drop for DC, single-phase and three-phase from length, current and conductor area — or reverse for a % limit.",
+        href: "/home-energy/voltage-drop-calculator",
+        icon: Cable,
+        status: "live",
+        addedAt: "2026-11-29",
       },
     ],
   },
@@ -846,7 +873,7 @@ export const CALCULATOR_CATEGORIES: CalculatorCategory[] = [
         href: "/everyday-life/land-area-calculator",
         icon: LandPlot,
         status: "live",
-        addedAt: new Date().toISOString().slice(0, 10),
+        addedAt: "2026-11-15",
       },
       {
         id: "fuel-cost",
@@ -857,7 +884,7 @@ export const CALCULATOR_CATEGORIES: CalculatorCategory[] = [
         href: "/everyday-life/fuel-cost-calculator",
         icon: Fuel,
         status: "live",
-        addedAt: new Date().toISOString().slice(0, 10),
+        addedAt: "2026-11-15",
       },
     ],
   },
@@ -878,7 +905,7 @@ export const CALCULATOR_CATEGORIES: CalculatorCategory[] = [
         href: "/creators/youtube-watch-time-calculator",
         icon: Video,
         status: "live",
-        addedAt: new Date().toISOString().slice(0, 10),
+        addedAt: "2026-11-18",
         reviewedAt: new Date().toISOString().slice(0, 10),
       },
     ],

@@ -549,6 +549,28 @@ export default function WattsToAmpsCalculatorPage() {
                   Length, mass, volume, temperature and more
                 </span>
               </a>
+              <a
+                href="/home-energy/generator-size-calculator"
+                className="inline-flex flex-col gap-1 rounded-xl border border-border/80 bg-panel px-5 py-4 shadow-card transition hover:border-cat-home/45 hover:bg-cat-home-soft"
+              >
+                <span className="text-[15px] font-semibold text-foreground">
+                  Generator Size Calculator
+                </span>
+                <span className="text-sm text-muted">
+                  Running and starting watts to a planning generator size
+                </span>
+              </a>
+              <a
+                href="/home-energy/voltage-drop-calculator"
+                className="inline-flex flex-col gap-1 rounded-xl border border-border/80 bg-panel px-5 py-4 shadow-card transition hover:border-cat-home/45 hover:bg-cat-home-soft"
+              >
+                <span className="text-[15px] font-semibold text-foreground">
+                  Voltage Drop Calculator
+                </span>
+                <span className="text-sm text-muted">
+                  Cable voltage drop for DC, single-phase and three-phase
+                </span>
+              </a>
             </div>
           </section>
         </article>

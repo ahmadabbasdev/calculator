@@ -20,6 +20,32 @@ function sitemapUrl(path: string): string {
   return `${origin}${normalized.replace(/\/+$/, "")}`;
 }
 
+/** Parse a catalog YYYY-MM-DD date; undefined when missing or invalid. */
+function parseDay(day: string | undefined): Date | undefined {
+  if (!day) return undefined;
+  const ms = Date.parse(`${day}T00:00:00.000Z`);
+  return Number.isFinite(ms) ? new Date(ms) : undefined;
+}
+
+/** Latest of the given dates, or undefined when none are set. */
+function latest(dates: (Date | undefined)[]): Date | undefined {
+  const valid = dates.filter((d): d is Date => d !== undefined);
+  if (valid.length === 0) return undefined;
+  return new Date(Math.max(...valid.map((d) => d.getTime())));
+}
+
+/**
+ * A tool's content date: last human review, else the day it was added.
+ * Never the build time — a lastmod that changes on every deploy teaches
+ * Google to ignore it, which slows recrawl of pages that really changed.
+ */
+function calculatorLastModified(calculator: {
+  reviewedAt?: string;
+  addedAt: string;
+}): Date | undefined {
+  return latest([parseDay(calculator.reviewedAt), parseDay(calculator.addedAt)]);
+}
+
 /**
  * Sitemap for CalcDaily — home, live category hubs, live calculators,
  * verified state income tax pages, and high-value static hubs.
@@ -27,20 +53,22 @@ function sitemapUrl(path: string): string {
  * from the footer but are omitted so Googlebot prioritizes tools.
  */
 export default function sitemap(): MetadataRoute.Sitemap {
-  const lastModified = new Date();
+  const siteLastModified = latest(LIVE_CALCULATORS.map(calculatorLastModified));
 
   const categoryRoutes = CALCULATOR_CATEGORIES.filter((category) =>
     category.calculators.some(isCalculatorLive),
   ).map((category) => ({
     url: sitemapUrl(`/${category.id}`),
-    lastModified,
+    lastModified: latest(
+      category.calculators.filter(isCalculatorLive).map(calculatorLastModified),
+    ),
     changeFrequency: "weekly" as const,
     priority: 0.8,
   }));
 
   const calculatorRoutes = LIVE_CALCULATORS.map((calculator) => ({
     url: sitemapUrl(calculator.href),
-    lastModified,
+    lastModified: calculatorLastModified(calculator),
     changeFrequency: "weekly" as const,
     priority: 0.7,
   }));
@@ -50,7 +78,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const staticRoutes = ["/calculators", "/about", "/contact"].map((path) => ({
     url: sitemapUrl(path),
-    lastModified,
+    // Hub tracks the newest tool; trust pages carry no reliable date.
+    lastModified: path === "/calculators" ? siteLastModified : undefined,
     changeFrequency: "monthly" as const,
     priority: path === "/calculators" ? 0.85 : 0.4,
   }));
@@ -58,7 +87,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     {
       url: sitemapUrl("/"),
-      lastModified,
+      lastModified: siteLastModified,
       changeFrequency: "weekly",
       priority: 1,
     },
