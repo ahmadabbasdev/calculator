@@ -118,6 +118,35 @@ export default function CreatorsCategoryPage() {
               platform&apos;s official help pages for any current rules. The
               page does not estimate earnings or recommend ways to get views.
             </p>
+            <p className="mt-3">
+              Worked shape of the views question: if the target is 4,000 hours
+              and the average view is 3 minutes (180 seconds), views needed are
+              4,000 × 3,600 ÷ 180 = 80,000. Change either input and the result
+              changes. A shorter average view needs more views for the same
+              hour total. That is division, not a prediction of how many people
+              will watch.
+            </p>
+            <p className="mt-3">
+              Average view duration is often easier to think about as a percent
+              of the video length. Use the{" "}
+              <Link
+                href="/math/percentage-calculator"
+                className="font-medium text-zinc-950 underline underline-offset-2"
+              >
+                Percentage Calculator
+              </Link>{" "}
+              if you only need percent-of or percent-change, and the{" "}
+              <Link
+                href="/date-time/time-duration-calculator"
+                className="font-medium text-zinc-950 underline underline-offset-2"
+              >
+                Time Duration Calculator
+              </Link>{" "}
+              if you are adding clock times rather than watch hours. This
+              category stays small on purpose: one tool, with the formula and
+              limits written on that page, instead of a list of lookalike
+              calculators.
+            </p>
           </section>
         </article>
 
