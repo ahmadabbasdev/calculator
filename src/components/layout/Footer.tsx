@@ -13,16 +13,18 @@ import { SITE_NAME } from "@/lib/site";
 /** Shared editorial footer — monochrome; links come from the catalog. */
 export function Footer() {
   const year = new Date().getFullYear();
-  const byCategory = CALCULATOR_CATEGORIES.map((category) => ({
+  const byCategory = CALCULATOR_CATEGORIES.filter((category) =>
+    category.calculators.some(isCalculatorLive),
+  ).map((category) => ({
     title: category.title,
-    tools: category.calculators.filter(isCalculatorLive),
-  })).filter((group) => group.tools.length > 0);
+    href: `/${category.id}`,
+  }));
 
   return (
     <footer className="mt-auto border-t border-stone-200 bg-white text-sm text-zinc-600">
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-        <div className="mb-10 grid grid-cols-1 gap-8 md:grid-cols-5">
-          <div className="space-y-4 md:col-span-2">
+        <div className="mb-10 grid grid-cols-2 gap-8 sm:grid-cols-3 lg:grid-cols-6">
+          <div className="col-span-2 space-y-4 sm:col-span-3 lg:col-span-2">
             <div className="flex items-center">
               <SiteLogo height={28} />
             </div>
@@ -50,26 +52,24 @@ export function Footer() {
             </p>
           </div>
 
-          {byCategory.slice(0, 2).map((group) => (
-            <div key={group.title}>
-              <h3 className="mb-3.5 text-xs font-bold tracking-wider text-zinc-900 uppercase">
-                {group.title}
-              </h3>
-              <ul className="space-y-2.5 text-xs">
-                {group.tools.map((tool) => (
-                  <li key={tool.id}>
-                    <Link
-                      href={tool.href!}
-                      prefetch={false}
-                      className="transition-colors hover:text-zinc-950"
-                    >
-                      {tool.name}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
+          <div className="col-span-2 sm:col-span-3 lg:col-span-2">
+            <h3 className="mb-3.5 text-xs font-bold tracking-wider text-zinc-900 uppercase">
+              Categories
+            </h3>
+            <ul className="grid grid-cols-2 gap-x-4 gap-y-2.5 text-xs">
+              {byCategory.map((group) => (
+                <li key={group.title}>
+                  <Link
+                    href={group.href}
+                    prefetch={false}
+                    className="transition-colors hover:text-zinc-950"
+                  >
+                    {group.title}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
 
           <div>
             <h3 className="mb-3.5 text-xs font-bold tracking-wider text-zinc-900 uppercase">
