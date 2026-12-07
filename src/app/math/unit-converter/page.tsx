@@ -173,10 +173,24 @@ export default function UnitConverterPage() {
           <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
             Unit Converter
           </h1>
-          <p className="mt-2 text-base leading-relaxed text-muted sm:text-lg">
+            <p className="mt-2 text-base leading-relaxed text-muted sm:text-lg">
             Convert length, weight, volume, and temperature in one place — cm to
             inches, kg to lbs, miles to km, liters to gallons, Celsius to
-            Fahrenheit, and more. Results update as you type.
+            Fahrenheit, and more. For a share of a number, use the{" "}
+            <Link
+              href="/math/percentage-calculator"
+              className="font-medium text-foreground underline underline-offset-2"
+            >
+              Percentage Calculator
+            </Link>
+            . For running pace units, use the{" "}
+            <Link
+              href="/health/pace-calculator"
+              className="font-medium text-foreground underline underline-offset-2"
+            >
+              Pace Calculator
+            </Link>
+            . Results update as you type.
           </p>
         </header>
 
@@ -229,7 +243,9 @@ export default function UnitConverterPage() {
               </h2>
               <p className="mt-2 text-[15px] leading-relaxed text-muted">
                 Frequently searched pairs and their exact factors — a quick
-                reference alongside the interactive converter.
+                reference alongside the interactive converter. Length uses the
+                international yard and pound (1 inch = 2.54 cm exactly).
+                Temperature uses the standard Celsius–Fahrenheit relation.
               </p>
             </div>
             <div className="overflow-x-auto rounded-xl border border-border/80">
@@ -353,7 +369,8 @@ export default function UnitConverterPage() {
                 Related Calculators
               </h2>
               <p className="mt-2 text-[15px] leading-relaxed text-muted">
-                More math tools on CalcDaily.
+                Other conversion and math tools — percentages, averages, grades,
+                pace, and land area.
               </p>
             </div>
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
@@ -371,38 +388,38 @@ export default function UnitConverterPage() {
               </Link>
               <Link
                 prefetch={false}
-                href="/finance/zakat-calculator"
+                href="/math/average-calculator"
                 className="inline-flex flex-col gap-1 rounded-xl border border-border/80 bg-panel px-5 py-4 shadow-card transition hover:border-cat-math/45 hover:bg-cat-math-soft"
               >
                 <span className="text-[15px] font-semibold text-foreground">
-                  Zakat Calculator
+                  Average Calculator
                 </span>
                 <span className="text-sm text-muted">
-                  Nisab, gold, silver and savings estimates (calculation aid)
+                  Mean of a list of numbers
                 </span>
               </Link>
               <Link
                 prefetch={false}
-                href="/health/bmi-calculator"
+                href="/math/gpa-calculator"
                 className="inline-flex flex-col gap-1 rounded-xl border border-border/80 bg-panel px-5 py-4 shadow-card transition hover:border-cat-math/45 hover:bg-cat-math-soft"
               >
                 <span className="text-[15px] font-semibold text-foreground">
-                  BMI Calculator
+                  GPA Calculator
                 </span>
                 <span className="text-sm text-muted">
-                  Body mass index from height and weight
+                  Course grades to GPA or CGPA
                 </span>
               </Link>
               <Link
                 prefetch={false}
-                href="/health/calorie-calculator"
+                href="/math/grade-calculator"
                 className="inline-flex flex-col gap-1 rounded-xl border border-border/80 bg-panel px-5 py-4 shadow-card transition hover:border-cat-math/45 hover:bg-cat-math-soft"
               >
                 <span className="text-[15px] font-semibold text-foreground">
-                  Calorie Calculator
+                  Grade Calculator
                 </span>
                 <span className="text-sm text-muted">
-                  TDEE, BMR, and maintenance calorie estimates
+                  Weighted grade from scores and weights
                 </span>
               </Link>
               <Link
@@ -419,53 +436,6 @@ export default function UnitConverterPage() {
               </Link>
               <Link
                 prefetch={false}
-                href="/health/steps-to-distance-calculator"
-                className="inline-flex flex-col gap-1 rounded-xl border border-border/80 bg-panel px-5 py-4 shadow-card transition hover:border-cat-math/45 hover:bg-cat-math-soft"
-              >
-                <span className="text-[15px] font-semibold text-foreground">
-                  Steps to Distance Calculator
-                </span>
-                <span className="text-sm text-muted">
-                  Convert steps to km, miles, meters, and feet
-                </span>
-              </Link>
-              <Link
-                prefetch={false}
-                href="/home-energy/btu-calculator"
-                className="inline-flex flex-col gap-1 rounded-xl border border-border/80 bg-panel px-5 py-4 shadow-card transition hover:border-cat-math/45 hover:bg-cat-math-soft"
-              >
-                <span className="text-[15px] font-semibold text-foreground">
-                  BTU Calculator
-                </span>
-                <span className="text-sm text-muted">
-                  Room AC and heater BTU/h, tons, and thermal kW
-                </span>
-              </Link>
-              <Link
-                prefetch={false}
-                href="/home-energy/battery-backup-calculator"
-                className="inline-flex flex-col gap-1 rounded-xl border border-border/80 bg-panel px-5 py-4 shadow-card transition hover:border-cat-math/45 hover:bg-cat-math-soft"
-              >
-                <span className="text-[15px] font-semibold text-foreground">
-                  Battery Backup Time Calculator
-                </span>
-                <span className="text-sm text-muted">
-                  UPS and inverter runtime from volts, Ah and load
-                </span>
-              </Link>
-              <Link
-                prefetch={false}
-                href="/home-energy/electricity-cost-calculator"
-                className="inline-flex flex-col gap-1 rounded-xl border border-border/80 bg-panel px-5 py-4 shadow-card transition hover:border-cat-math/45 hover:bg-cat-math-soft"
-              >
-                <span className="text-[15px] font-semibold text-foreground">
-                  Electricity Cost Calculator
-                </span>
-                <span className="text-sm text-muted">
-                  Watts to kWh and appliance or bill cost estimates
-                </span>
-              </Link>
-              <a
                 href="/everyday-life/land-area-calculator"
                 className="inline-flex flex-col gap-1 rounded-xl border border-border/80 bg-panel px-5 py-4 shadow-card transition hover:border-cat-math/45 hover:bg-cat-math-soft"
               >
@@ -473,20 +443,9 @@ export default function UnitConverterPage() {
                   Land Area Calculator
                 </span>
                 <span className="text-sm text-muted">
-                  Plot area, marla, kanal, acres and hectares
+                  Convert plot area, marla, kanal, acres and hectares
                 </span>
-              </a>
-              <a
-                href="/everyday-life/fuel-cost-calculator"
-                className="inline-flex flex-col gap-1 rounded-xl border border-border/80 bg-panel px-5 py-4 shadow-card transition hover:border-cat-math/45 hover:bg-cat-math-soft"
-              >
-                <span className="text-[15px] font-semibold text-foreground">
-                  Fuel Cost Calculator
-                </span>
-                <span className="text-sm text-muted">
-                  Trip fuel cost, km/L, L/100 km and MPG
-                </span>
-              </a>
+              </Link>
             </div>
           </section>
         </article>

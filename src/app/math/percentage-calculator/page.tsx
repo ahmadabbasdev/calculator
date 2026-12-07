@@ -491,64 +491,6 @@ export default function PercentageCalculatorPage() {
                   Weighted average cost from multiple purchases
                 </span>
               </a>
-              <a
-                href="/everyday-life/fuel-cost-calculator"
-                className="inline-flex flex-col gap-1 rounded-xl border border-border/80 bg-panel px-5 py-4 shadow-card transition hover:border-cat-math/45 hover:bg-cat-math-soft"
-              >
-                <span className="text-[15px] font-semibold text-foreground">
-                  Fuel Cost Calculator
-                </span>
-                <span className="text-sm text-muted">
-                  Trip fuel cost, km/L, L/100 km and MPG
-                </span>
-              </a>
-              <a
-                href="/creators/youtube-watch-time-calculator"
-                className="inline-flex flex-col gap-1 rounded-xl border border-border/80 bg-panel px-5 py-4 shadow-card transition hover:border-cat-math/45 hover:bg-cat-math-soft"
-              >
-                <span className="text-[15px] font-semibold text-foreground">
-                  YouTube Watch Time Calculator
-                </span>
-                <span className="text-sm text-muted">
-                  Views needed, hours from views, and months to a target
-                </span>
-              </a>
-              <Link
-                prefetch={false}
-                href="/home-energy/solar-panel-calculator"
-                className="inline-flex flex-col gap-1 rounded-xl border border-border/80 bg-panel px-5 py-4 shadow-card transition hover:border-cat-math/45 hover:bg-cat-math-soft"
-              >
-                <span className="text-[15px] font-semibold text-foreground">
-                  Solar Panel Calculator
-                </span>
-                <span className="text-sm text-muted">
-                  System size, production, cost and simple payback
-                </span>
-              </Link>
-              <Link
-                prefetch={false}
-                href="/home-energy/electricity-cost-calculator"
-                className="inline-flex flex-col gap-1 rounded-xl border border-border/80 bg-panel px-5 py-4 shadow-card transition hover:border-cat-math/45 hover:bg-cat-math-soft"
-              >
-                <span className="text-[15px] font-semibold text-foreground">
-                  Electricity Cost Calculator
-                </span>
-                <span className="text-sm text-muted">
-                  Watts to kWh and appliance or bill cost estimates
-                </span>
-              </Link>
-              <Link
-                prefetch={false}
-                href="/finance/zakat-calculator"
-                className="inline-flex flex-col gap-1 rounded-xl border border-border/80 bg-panel px-5 py-4 shadow-card transition hover:border-cat-math/45 hover:bg-cat-math-soft"
-              >
-                <span className="text-[15px] font-semibold text-foreground">
-                  Zakat Calculator
-                </span>
-                <span className="text-sm text-muted">
-                  Nisab, gold, silver and savings estimates (calculation aid)
-                </span>
-              </Link>
               <Link
                 prefetch={false}
                 href="/finance/vat-gst-calculator"

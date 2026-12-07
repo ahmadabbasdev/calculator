@@ -4,6 +4,9 @@ const isVercelProduction = process.env.VERCEL_ENV === "production";
 const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? "").replace(/\/$/, "");
 
 const nextConfig: NextConfig = {
+  // Subpaths have no trailing slash. Next issues a permanent redirect
+  // (308) if Vercel has not already sent the 301 in vercel.json.
+  trailingSlash: false,
   async redirects() {
     if (!siteUrl) return [];
 

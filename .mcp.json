@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "chrome-devtools": {
+      "command": "/Users/ahmadabbas/.nvm/versions/node/v26.13.1/bin/npx",
+      "args": ["-y", "chrome-devtools-mcp@latest"],
+      "env": {
+        "PATH": "/Users/ahmadabbas/.nvm/versions/node/v26.13.1/bin:/usr/bin:/bin:/usr/sbin:/sbin"
+      }
+    }
+  }
+}

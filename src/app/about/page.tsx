@@ -91,12 +91,19 @@ export default function AboutPage() {
               {hasOwnerPhoto() ? (
                 <Image
                   src={OWNER_PHOTO}
-                  alt=""
+                  alt={`${OWNER_NAME}, who maintains CalcDaily`}
                   width={96}
                   height={96}
                   className="size-24 rounded-xl object-cover"
                 />
-              ) : null}
+              ) : (
+                <span
+                  aria-hidden="true"
+                  className="flex size-24 shrink-0 items-center justify-center rounded-xl bg-zinc-900 text-2xl font-semibold text-white"
+                >
+                  {OWNER_NAME.trim().slice(0, 1).toUpperCase() || "C"}
+                </span>
+              )}
               <div className="space-y-3">
                 <p>
                   <span className="font-semibold text-zinc-950">{OWNER_NAME}</span>

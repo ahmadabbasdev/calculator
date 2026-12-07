@@ -43,11 +43,15 @@ export const RESPONSE_TIME = env(
   "within 2 business days",
 );
 
+/**
+ * Only a same-site path under /public is shown. Remote URLs are ignored so a
+ * missing or blocked photo cannot render as a broken image.
+ */
 export function hasOwnerPhoto(): boolean {
   if (!OWNER_PHOTO) return false;
   if (OWNER_PHOTO.includes("{{")) return false;
   if (OWNER_PHOTO === "null" || OWNER_PHOTO === "undefined") return false;
-  return true;
+  return OWNER_PHOTO.startsWith("/") && !OWNER_PHOTO.startsWith("//");
 }
 
 /**

@@ -1,0 +1,20 @@
+{
+  "redirects": [
+    {
+      "source": "/:path+/",
+      "destination": "/:path+",
+      "statusCode": 301
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.calcdaily.app"
+        }
+      ],
+      "destination": "https://calcdaily.app/:path*",
+      "statusCode": 301
+    }
+  ]
+}
