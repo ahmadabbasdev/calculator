@@ -48,9 +48,10 @@ function calculatorLastModified(calculator: {
 
 /**
  * Sitemap for CalcDaily — home, live category hubs, live calculators,
- * verified state income tax pages, and high-value static hubs.
- * Legal/utility trust pages (/privacy, /terms, /disclaimer) stay linked
- * from the footer but are omitted so Googlebot prioritizes tools.
+ * verified state income tax pages, the calculator directory, trust pages,
+ * and indexable legal pages.
+ * /privacy, /terms and /disclaimer are indexable (self-canonical, no
+ * noindex) and listed here. Do not add noindex URLs.
  */
 export default function sitemap(): MetadataRoute.Sitemap {
   const siteLastModified = latest(LIVE_CALCULATORS.map(calculatorLastModified));
@@ -76,12 +77,20 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // Verified state pages already use origin + path with no trailing slash.
   const stateTaxRoutes = getVerifiedStateSitemapEntries(SITE_URL);
 
-  const staticRoutes = ["/calculators", "/about", "/contact"].map((path) => ({
+  const staticRoutes = [
+    "/calculators",
+    "/about",
+    "/contact",
+    "/privacy",
+    "/terms",
+    "/disclaimer",
+  ].map((path) => ({
     url: sitemapUrl(path),
-    // Hub tracks the newest tool; trust pages carry no reliable date.
+    // Directory tracks the newest tool. Legal pages change rarely; leave
+    // lastmod unset so a deploy does not look like a content edit.
     lastModified: path === "/calculators" ? siteLastModified : undefined,
     changeFrequency: "monthly" as const,
-    priority: path === "/calculators" ? 0.85 : 0.4,
+    priority: path === "/calculators" ? 0.85 : path === "/about" || path === "/contact" ? 0.4 : 0.2,
   }));
 
   return [
