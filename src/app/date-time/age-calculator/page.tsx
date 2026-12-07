@@ -380,14 +380,14 @@ export default function AgeCalculatorPage() {
               </Link>
               <Link
                 prefetch={false}
-                href="/health/bmi-calculator"
+                href="/date-time/add-subtract-days"
                 className="inline-flex flex-col gap-1 rounded-xl border border-border/80 bg-panel px-5 py-4 shadow-card transition hover:border-cat-date/45 hover:bg-cat-date-soft"
               >
                 <span className="text-[15px] font-semibold text-foreground">
-                  BMI Calculator
+                  Add or Subtract Days
                 </span>
                 <span className="text-sm text-muted">
-                  Body mass index from height and weight
+                  Move a date forward or back by days, weeks, or months
                 </span>
               </Link>
             </div>
