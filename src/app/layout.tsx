@@ -16,9 +16,15 @@ const inter = Inter({
 });
 
 const adsenseClientId = process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID;
+const isProduction = process.env.VERCEL_ENV === "production";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
+  // Production pages are indexable. Preview and local builds match the
+  // X-Robots-Tag noindex header in next.config.ts.
+  robots: isProduction
+    ? { index: true, follow: true }
+    : { index: false, follow: false },
   title: {
     default: SITE_NAME,
     // Calculator pages use absolute titles; do not append the brand.
