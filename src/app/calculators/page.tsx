@@ -74,8 +74,91 @@ export default function CalculatorsDirectoryPage() {
           </h1>
           <p className="mt-3 text-base leading-relaxed text-zinc-600">
             {freeCalculatorsLabel(LIVE_CALCULATOR_COUNT)} on {SITE_NAME}, grouped
-            by category. Every link opens a live tool.
+            by category. That count is the live calculator catalog — the same
+            number as the homepage. Verified US state income tax pages sit under{" "}
+            <Link
+              href="/finance"
+              className="font-medium text-zinc-900 underline underline-offset-2"
+            >
+              Finance
+            </Link>{" "}
+            and are location pages for one tax tool, not extra calculators in
+            the headline count.
           </p>
+          <div className="mt-6 space-y-3 text-[15px] leading-relaxed text-zinc-700">
+            <p>
+              Start with the job, not the category name. Date questions (age,
+              days between dates, business days) belong in{" "}
+              <Link
+                href="/date-time"
+                className="font-medium text-zinc-950 underline underline-offset-2"
+              >
+                Date &amp; Time
+              </Link>
+              . Money questions (loans, zakat, gold value, budgets) belong in{" "}
+              <Link
+                href="/finance"
+                className="font-medium text-zinc-950 underline underline-offset-2"
+              >
+                Finance
+              </Link>
+              . Body and training estimates belong in{" "}
+              <Link
+                href="/health"
+                className="font-medium text-zinc-950 underline underline-offset-2"
+              >
+                Health
+              </Link>
+              . Percentages, averages, GPA and unit conversion belong in{" "}
+              <Link
+                href="/math"
+                className="font-medium text-zinc-950 underline underline-offset-2"
+              >
+                Math
+              </Link>
+              . Room size, solar, batteries and cable drop belong in{" "}
+              <Link
+                href="/home-energy"
+                className="font-medium text-zinc-950 underline underline-offset-2"
+              >
+                Home &amp; Energy
+              </Link>
+              . Plot area and trip fuel belong in{" "}
+              <Link
+                href="/everyday-life"
+                className="font-medium text-zinc-950 underline underline-offset-2"
+              >
+                Everyday Life
+              </Link>
+              . Watch-hour arithmetic belongs in{" "}
+              <Link
+                href="/creators"
+                className="font-medium text-zinc-950 underline underline-offset-2"
+              >
+                Creators
+              </Link>
+              .
+            </p>
+            <p>
+              Each calculator page states its formula, a worked example, and
+              what it does not cover. If two tools sound alike, open the one
+              whose inputs match the numbers you already have — for example{" "}
+              <Link
+                href="/math/unit-converter"
+                className="font-medium text-zinc-950 underline underline-offset-2"
+              >
+                Unit Converter
+              </Link>{" "}
+              for cm, kg and °C, and{" "}
+              <Link
+                href="/math/percentage-calculator"
+                className="font-medium text-zinc-950 underline underline-offset-2"
+              >
+                Percentage Calculator
+              </Link>{" "}
+              for “what percent is this of that”.
+            </p>
+          </div>
         </header>
 
         <div className="space-y-12">
