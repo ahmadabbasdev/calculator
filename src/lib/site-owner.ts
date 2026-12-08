@@ -30,13 +30,7 @@ export const WHY_I_BUILT_THIS = env(
   "I built CalcDaily so people can run common date, finance, health, and math calculations in the browser without creating an account. Each tool is checked with automated tests, and sourced schedules (like state income tax) are verified before they go live.",
 );
 
-/** Local placeholder under /public when no real owner photo is set. */
-export const OWNER_PHOTO_PLACEHOLDER = "/brand/owner-placeholder.svg";
-
-/**
- * Optional public photo path under /public.
- * Leave empty (or set a remote URL) to use OWNER_PHOTO_PLACEHOLDER.
- */
+/** Optional public photo URL or path; leave empty to hide the photo. */
 export const OWNER_PHOTO = env("NEXT_PUBLIC_OWNER_PHOTO", "");
 
 export const CONTACT_EMAIL = env(
@@ -50,24 +44,14 @@ export const RESPONSE_TIME = env(
 );
 
 /**
- * Same-site path under /public only. Remote or empty values fall back to the
- * local placeholder so About never shows a broken image.
+ * Only a same-site path under /public is shown. Remote URLs are ignored so a
+ * missing or blocked photo cannot render as a broken image.
  */
-export function resolveOwnerPhoto(): string {
-  if (!OWNER_PHOTO) return OWNER_PHOTO_PLACEHOLDER;
-  if (OWNER_PHOTO.includes("{{")) return OWNER_PHOTO_PLACEHOLDER;
-  if (OWNER_PHOTO === "null" || OWNER_PHOTO === "undefined") {
-    return OWNER_PHOTO_PLACEHOLDER;
-  }
-  if (OWNER_PHOTO.startsWith("/") && !OWNER_PHOTO.startsWith("//")) {
-    return OWNER_PHOTO;
-  }
-  return OWNER_PHOTO_PLACEHOLDER;
-}
-
-/** True when a custom local photo is set (not the default placeholder). */
 export function hasOwnerPhoto(): boolean {
-  return resolveOwnerPhoto() !== OWNER_PHOTO_PLACEHOLDER;
+  if (!OWNER_PHOTO) return false;
+  if (OWNER_PHOTO.includes("{{")) return false;
+  if (OWNER_PHOTO === "null" || OWNER_PHOTO === "undefined") return false;
+  return OWNER_PHOTO.startsWith("/") && !OWNER_PHOTO.startsWith("//");
 }
 
 /**
