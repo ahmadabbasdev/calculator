@@ -394,7 +394,7 @@ export const CALCULATOR_CATEGORIES: CalculatorCategory[] = [
         icon: CalendarDays,
         status: "live",
         addedAt: "2026-06-01",
-        reviewedAt: "2026-06-01",
+        reviewedAt: "2026-12-08",
         popular: true,
       },
       {
@@ -704,7 +704,7 @@ export const CALCULATOR_CATEGORIES: CalculatorCategory[] = [
         icon: Percent,
         status: "live",
         addedAt: "2026-06-01",
-        reviewedAt: "2026-06-01",
+        reviewedAt: "2026-12-08",
         popular: true,
       },
       {
@@ -753,7 +753,7 @@ export const CALCULATOR_CATEGORIES: CalculatorCategory[] = [
         icon: Ruler,
         status: "live",
         addedAt: "2026-07-20",
-        reviewedAt: "2026-07-20",
+        reviewedAt: "2026-12-08",
       },
       {
         id: "gpa",
