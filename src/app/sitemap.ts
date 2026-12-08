@@ -77,6 +77,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // Verified state pages already use origin + path with no trailing slash.
   const stateTaxRoutes = getVerifiedStateSitemapEntries(SITE_URL);
 
+  // About was edited in the SEO pass (author photo fallback). Contact and
+  // legal pages were not content-edited; leave their lastmod unset.
+  const aboutLastModified = parseDay("2026-12-08");
+
   const staticRoutes = [
     "/calculators",
     "/about",
@@ -88,7 +92,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     url: sitemapUrl(path),
     // Directory tracks the newest tool. Legal pages change rarely; leave
     // lastmod unset so a deploy does not look like a content edit.
-    lastModified: path === "/calculators" ? siteLastModified : undefined,
+    lastModified:
+      path === "/calculators"
+        ? siteLastModified
+        : path === "/about"
+          ? aboutLastModified
+          : undefined,
     changeFrequency: "monthly" as const,
     priority: path === "/calculators" ? 0.85 : path === "/about" || path === "/contact" ? 0.4 : 0.2,
   }));
