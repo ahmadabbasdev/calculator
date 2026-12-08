@@ -7,10 +7,10 @@ import { Header } from "@/components/layout/Header";
 import { LIVE_CALCULATOR_COUNT, freeCalculatorsLabel } from "@/lib/calculators";
 import {
   CONTACT_EMAIL,
+  hasOwnerPhoto,
   OWNER_LOCATION,
   OWNER_NAME,
-  OWNER_PHOTO_PLACEHOLDER,
-  resolveOwnerPhoto,
+  OWNER_PHOTO,
   WHY_I_BUILT_THIS,
 } from "@/lib/site-owner";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
@@ -52,12 +52,6 @@ const breadcrumbJsonLd = {
 };
 
 export default function AboutPage() {
-  const ownerPhoto = resolveOwnerPhoto();
-  const ownerPhotoAlt =
-    ownerPhoto === OWNER_PHOTO_PLACEHOLDER
-      ? `Placeholder portrait for ${OWNER_NAME}`
-      : `${OWNER_NAME}, who maintains CalcDaily`;
-
   return (
     <>
       <script
@@ -94,13 +88,22 @@ export default function AboutPage() {
               Who maintains this site
             </h2>
             <div className="mt-3 flex flex-col gap-4 sm:flex-row sm:items-start">
-              <Image
-                src={ownerPhoto}
-                alt={ownerPhotoAlt}
-                width={96}
-                height={96}
-                className="size-24 shrink-0 rounded-xl object-cover"
-              />
+              {hasOwnerPhoto() ? (
+                <Image
+                  src={OWNER_PHOTO}
+                  alt={`${OWNER_NAME}, who maintains CalcDaily`}
+                  width={96}
+                  height={96}
+                  className="size-24 rounded-xl object-cover"
+                />
+              ) : (
+                <span
+                  aria-hidden="true"
+                  className="flex size-24 shrink-0 items-center justify-center rounded-xl bg-zinc-900 text-2xl font-semibold text-white"
+                >
+                  {OWNER_NAME.trim().slice(0, 1).toUpperCase() || "C"}
+                </span>
+              )}
               <div className="space-y-3">
                 <p>
                   <span className="font-semibold text-zinc-950">{OWNER_NAME}</span>
