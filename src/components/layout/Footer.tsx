@@ -8,7 +8,7 @@ import {
 import { CookieSettingsButton } from "@/components/consent/CookieSettingsButton";
 import { SiteLogo } from "@/components/layout/SiteLogo";
 import { SITE_NAME } from "@/lib/site";
-
+import { SITE_SOCIAL_PROFILES } from "@/lib/social";
 
 /** Shared editorial footer — monochrome; links come from the catalog. */
 export function Footer() {
@@ -50,6 +50,25 @@ export function Footer() {
               (CC BY-SA 3.0 / ISC). Community-maintained; confirm important
               deadlines.
             </p>
+            <div>
+              <h3 className="mb-2 text-xs font-bold tracking-wider text-zinc-900 uppercase">
+                Follow
+              </h3>
+              <ul className="flex flex-wrap gap-x-4 gap-y-2 text-xs">
+                {SITE_SOCIAL_PROFILES.map((profile) => (
+                  <li key={profile.href}>
+                    <a
+                      href={profile.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-medium text-zinc-900 transition-colors hover:text-zinc-950"
+                    >
+                      {profile.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
 
           <div className="col-span-2 sm:col-span-3 lg:col-span-2">
