@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ChevronDown, Ruler } from "lucide-react";
 import { UnitConverter } from "@/components/calculators/UnitConverter";
 import { EmbedCalculatorBox } from "@/components/seo/EmbedCalculatorBox";
+import { PrintTableButton } from "@/components/seo/PrintTableButton";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
@@ -159,45 +160,47 @@ export default function UnitConverterPage() {
 
       <Header />
       <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8 sm:px-6 sm:py-10">
-        <Breadcrumbs
-          theme="math"
-          items={[
-            { label: "Home", href: "/" },
-            { label: "Math & Education", href: "/math" },
-            { label: "Unit Converter" },
-          ]}
-        />
+        <div className="no-print">
+          <Breadcrumbs
+            theme="math"
+            items={[
+              { label: "Home", href: "/" },
+              { label: "Math & Education", href: "/math" },
+              { label: "Unit Converter" },
+            ]}
+          />
 
-        <header className="mb-8 max-w-3xl">
-          <p className="ui-label mb-2 inline-flex items-center gap-1.5 text-[13px] text-cat-math">
-            <Ruler className="size-4.5" aria-hidden="true" />
-            Metric &amp; US customary conversion calculator
-          </p>
-          <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-            Unit Converter
-          </h1>
+          <header className="mb-8 max-w-3xl">
+            <p className="ui-label mb-2 inline-flex items-center gap-1.5 text-[13px] text-cat-math">
+              <Ruler className="size-4.5" aria-hidden="true" />
+              Metric &amp; US customary conversion calculator
+            </p>
+            <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+              Unit Converter
+            </h1>
             <p className="mt-2 text-base leading-relaxed text-muted sm:text-lg">
-            Convert length, weight, volume, and temperature in one place — cm to
-            inches, kg to lbs, miles to km, liters to gallons, Celsius to
-            Fahrenheit, and more. For a share of a number, use the{" "}
-            <Link
-              href="/math/percentage-calculator"
-              className="font-medium text-foreground underline underline-offset-2"
-            >
-              Percentage Calculator
-            </Link>
-            . For running pace units, use the{" "}
-            <Link
-              href="/health/pace-calculator"
-              className="font-medium text-foreground underline underline-offset-2"
-            >
-              Pace Calculator
-            </Link>
-            . Results update as you type.
-          </p>
-        </header>
+              Convert length, weight, volume, and temperature in one place — cm to
+              inches, kg to lbs, miles to km, liters to gallons, Celsius to
+              Fahrenheit, and more. For a share of a number, use the{" "}
+              <Link
+                href="/math/percentage-calculator"
+                className="font-medium text-foreground underline underline-offset-2"
+              >
+                Percentage Calculator
+              </Link>
+              . For running pace units, use the{" "}
+              <Link
+                href="/health/pace-calculator"
+                className="font-medium text-foreground underline underline-offset-2"
+              >
+                Pace Calculator
+              </Link>
+              . Results update as you type.
+            </p>
+          </header>
 
-        <LastReviewed reviewedAt={findCalculatorByHref(PAGE_PATH)?.reviewedAt} />
+          <LastReviewed reviewedAt={findCalculatorByHref(PAGE_PATH)?.reviewedAt} />
+        </div>
 
 
         <div className="no-print">
@@ -240,16 +243,19 @@ export default function UnitConverterPage() {
 
           <section
             aria-labelledby="common-conversions-heading"
-            className="print-only-block"
+            className="print-conversions print-only-block"
           >
             <div className="mb-6 max-w-3xl">
-              <h2
-                id="common-conversions-heading"
-                className="text-xl font-semibold tracking-tight text-foreground sm:text-2xl"
-              >
-                Common Conversions
-              </h2>
-              <p className="mt-2 text-[15px] leading-relaxed text-muted">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <h2
+                  id="common-conversions-heading"
+                  className="text-xl font-semibold tracking-tight text-foreground sm:text-2xl"
+                >
+                  Common Conversions
+                </h2>
+                <PrintTableButton />
+              </div>
+              <p className="no-print mt-2 text-[15px] leading-relaxed text-muted">
                 Frequently searched pairs and their exact factors — a quick
                 reference alongside the interactive converter. Length uses the
                 international yard and pound (1 inch = 2.54 cm exactly).
