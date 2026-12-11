@@ -476,7 +476,7 @@ export const CALCULATOR_CATEGORIES: CalculatorCategory[] = [
         icon: DollarSign,
         status: "live",
         addedAt: "2026-09-20",
-        reviewedAt: "2026-12-08",
+        reviewedAt: "2026-12-11",
       },
       {
         id: "debt-payoff",
@@ -603,7 +603,7 @@ export const CALCULATOR_CATEGORIES: CalculatorCategory[] = [
         icon: Activity,
         status: "live",
         addedAt: "2026-09-15",
-        reviewedAt: "2026-12-08",
+        reviewedAt: "2026-12-11",
       },
       {
         id: "calorie",
