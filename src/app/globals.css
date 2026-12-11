@@ -136,4 +136,10 @@ body {
   .print-only-block {
     break-inside: avoid;
   }
+
+  /* Unit Converter: print only the Common Conversions block. */
+  body:has(.print-conversions) nav[aria-label="Breadcrumb"],
+  body:has(.print-conversions) .glass-nav {
+    display: none !important;
+  }
 }
