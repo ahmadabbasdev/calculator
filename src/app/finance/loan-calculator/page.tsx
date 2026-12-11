@@ -5,8 +5,9 @@ import { LoanCalculator } from "@/components/calculators/LoanCalculator";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
+import { EmbedCalculatorBox } from "@/components/seo/EmbedCalculatorBox";
 import { LastReviewed } from "@/components/layout/LastReviewed";
-import { findCalculatorByHref } from "@/lib/calculators";
+import { findCalculatorByHref, pageUpdatedAt } from "@/lib/calculators";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 
 const PAGE_PATH = "/finance/loan-calculator";
@@ -137,7 +138,7 @@ const breadcrumbJsonLd = {
 };
 
 export default function LoanCalculatorPage() {
-  const lastUpdated = new Date().toISOString().slice(0, 10);
+  const lastUpdated = pageUpdatedAt(PAGE_PATH);
 
   return (
     <>
@@ -548,6 +549,11 @@ export default function LoanCalculatorPage() {
               </Link>
             </div>
           </section>
+
+          <EmbedCalculatorBox
+            path="/finance/loan-calculator"
+            name="Loan Calculator"
+          />
         </article>
       </main>
       <Footer />
