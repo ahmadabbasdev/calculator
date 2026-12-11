@@ -35,15 +35,14 @@ function latest(dates: (Date | undefined)[]): Date | undefined {
 }
 
 /**
- * A tool's content date: last human review, else the day it was added.
- * Never the build time — a lastmod that changes on every deploy teaches
- * Google to ignore it, which slows recrawl of pages that really changed.
+ * A tool's sitemap date is its static `updatedAt`.
+ * Never the build time and never `reviewedAt` — a lastmod that changes on
+ * every deploy teaches Google to ignore it.
  */
 function calculatorLastModified(calculator: {
-  reviewedAt?: string;
-  addedAt: string;
+  updatedAt?: string;
 }): Date | undefined {
-  return latest([parseDay(calculator.reviewedAt), parseDay(calculator.addedAt)]);
+  return parseDay(calculator.updatedAt);
 }
 
 /**
