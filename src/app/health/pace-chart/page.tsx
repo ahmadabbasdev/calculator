@@ -6,7 +6,7 @@ import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { LastReviewed } from "@/components/layout/LastReviewed";
-import { findCalculatorByHref } from "@/lib/calculators";
+import { findCalculatorByHref, pageUpdatedAt } from "@/lib/calculators";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 import { KM_PER_MILE, formatDuration, formatPace } from "@/lib/utils/pace";
 import {
@@ -182,7 +182,7 @@ function SampleChartTable({
 }
 
 export default function PaceChartPage() {
-  const lastUpdated = new Date().toISOString().slice(0, 10);
+  const lastUpdated = pageUpdatedAt(PAGE_PATH);
 
   return (
     <>

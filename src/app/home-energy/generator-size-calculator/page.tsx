@@ -6,7 +6,7 @@ import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { LastReviewed } from "@/components/layout/LastReviewed";
-import { findCalculatorByHref } from "@/lib/calculators";
+import { findCalculatorByHref, pageUpdatedAt } from "@/lib/calculators";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 import {
   DEFAULT_COMMON_SIZES_W,
@@ -168,7 +168,7 @@ const breadcrumbJsonLd = {
 };
 
 export default function GeneratorSizeCalculatorPage() {
-  const lastUpdated = new Date().toISOString().slice(0, 10);
+  const lastUpdated = pageUpdatedAt(PAGE_PATH);
 
   return (
     <>

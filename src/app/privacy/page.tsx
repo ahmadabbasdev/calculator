@@ -12,13 +12,8 @@ const CANONICAL_URL = `${SITE_URL}${PAGE_PATH}`;
 const GA_ID = process.env.NEXT_PUBLIC_GA_ID ?? "";
 const GA_CONTAINER = GA_ID.startsWith("G-") ? GA_ID.slice(2) : GA_ID;
 
-/** Owner contact values come from site config — never hardcoded here. */
-const LAST_UPDATED = new Date().toLocaleDateString("en-US", {
-  year: "numeric",
-  month: "long",
-  day: "numeric",
-  timeZone: "UTC",
-});
+/** Static policy date. Change this only when the policy text changes. */
+const LAST_UPDATED = "November 6, 2026";
 
 const PAGE_TITLE = "Privacy Policy — CalcDaily";
 const PAGE_DESCRIPTION =

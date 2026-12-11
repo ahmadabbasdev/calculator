@@ -6,7 +6,7 @@ import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { LastReviewed } from "@/components/layout/LastReviewed";
-import { findCalculatorByHref } from "@/lib/calculators";
+import { findCalculatorByHref, pageUpdatedAt } from "@/lib/calculators";
 import { SHOW_STATE_TAX_PILOT } from "@/lib/state-tax/config";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 
@@ -139,7 +139,7 @@ const breadcrumbJsonLd = {
 };
 
 export default function SalaryToHourlyCalculatorPage() {
-  const lastUpdated = new Date().toISOString().slice(0, 10);
+  const lastUpdated = pageUpdatedAt(PAGE_PATH);
 
   return (
     <>
@@ -184,7 +184,15 @@ export default function SalaryToHourlyCalculatorPage() {
           <p className="mt-2 text-base leading-relaxed text-muted sm:text-lg">
             Convert a salary to an hourly wage — or hourly pay to yearly,
             monthly, weekly, bi-weekly, semi-monthly, quarterly, and daily
-            amounts. Gross estimates with a clear worked step.
+            amounts. Gross estimates with a clear worked step. To estimate what
+            comes out of a paycheck, try the{" "}
+            <Link
+              href="/finance/state-income-tax-calculator/illinois"
+              className="font-medium text-foreground underline underline-offset-2"
+            >
+              Illinois state income tax calculator
+            </Link>
+            .
           </p>
         </header>
 

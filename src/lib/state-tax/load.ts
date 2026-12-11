@@ -159,7 +159,9 @@ export function getVerifiedStateSitemapEntries(siteUrl: string): {
   const origin = siteUrl.replace(/\/$/, "");
   return getPublishedTaxableStates().map((state) => ({
     url: `${origin}/finance/state-income-tax-calculator/${stateSlug(state)}`,
-    lastModified: new Date(`${state.lastVerified}T00:00:00.000Z`),
+    lastModified: new Date(
+      `${state.updatedAt ?? state.lastVerified}T00:00:00.000Z`,
+    ),
     changeFrequency: "yearly" as const,
     priority: 0.65,
   }));

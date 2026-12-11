@@ -6,7 +6,7 @@ import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { LastReviewed } from "@/components/layout/LastReviewed";
-import { findCalculatorByHref } from "@/lib/calculators";
+import { findCalculatorByHref, pageUpdatedAt } from "@/lib/calculators";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 
 const PAGE_PATH = "/finance/compound-interest-calculator";
@@ -138,7 +138,7 @@ const breadcrumbJsonLd = {
 };
 
 export default function CompoundInterestCalculatorPage() {
-  const lastUpdated = new Date().toISOString().slice(0, 10);
+  const lastUpdated = pageUpdatedAt(PAGE_PATH);
 
   return (
     <>
@@ -190,6 +190,13 @@ export default function CompoundInterestCalculatorPage() {
               className="font-medium text-zinc-900 underline underline-offset-2"
             >
               Savings Goal Calculator
+            </Link>
+            . Planning to borrow instead? Estimate your monthly payment with the{" "}
+            <Link
+              href="/finance/loan-calculator"
+              className="font-medium text-zinc-900 underline underline-offset-2"
+            >
+              Loan Calculator
             </Link>
             .
           </p>

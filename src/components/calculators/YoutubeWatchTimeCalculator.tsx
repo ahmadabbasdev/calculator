@@ -7,7 +7,7 @@ import {
   useState,
   type KeyboardEvent,
 } from "react";
-import { RefreshCw, Video } from "lucide-react";
+import { Check, Copy, RefreshCw, Video } from "lucide-react";
 import { CATEGORY_THEME, getCategoryTheme } from "@/lib/calculators";
 import { parseDecimal } from "@/lib/utils/money";
 import {
@@ -73,6 +73,7 @@ export function YoutubeWatchTimeCalculator() {
   const tablistId = useId();
   const uid = useId();
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const [copied, setCopied] = useState(false);
 
   const selectMode = useCallback((next: WatchMode) => {
     setMode(next);
@@ -141,6 +142,36 @@ export function YoutubeWatchTimeCalculator() {
             percentViewed: parseDecimal(percentRaw),
             views: parseDecimal(viewsRaw),
           });
+
+  async function handleCopySummary() {
+    if (!result.ok) return;
+    let text = "";
+    if (result.mode === "views") {
+      text = [
+        `Target hours: ${formatQty(result.targetHours)}`,
+        `Average view duration: ${formatClock(result.averageViewSeconds)}`,
+        `Views needed: ${formatQty(result.viewsNeeded, 0)}`,
+      ].join("\n");
+    } else if (result.mode === "timeline") {
+      text = [
+        `Target hours: ${formatQty(result.targetHours)}`,
+        `Remaining hours: ${formatQty(result.remainingHours)}`,
+        `Interpolated months: ${formatQty(result.interpolatedMonths)}`,
+      ].join("\n");
+    } else {
+      text = [
+        `Total watch hours: ${formatQty(result.totalHours)}`,
+        `Average view duration: ${formatClock(result.averageViewSeconds)}`,
+      ].join("\n");
+    }
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2000);
+    } catch {
+      setCopied(false);
+    }
+  }
 
   return (
     <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
@@ -341,16 +372,32 @@ export function YoutubeWatchTimeCalculator() {
         aria-atomic="true"
       >
         <div className="flex min-h-88 flex-col gap-5 rounded-xl border border-border/80 bg-panel p-5 shadow-card sm:p-6 lg:p-7">
-          <span
-            id="watch-outcome-heading"
-            className="ui-label w-fit rounded-md bg-accent-strong px-2.5 py-1 text-[11px] text-white"
-          >
-            {mode === "views"
-              ? "Views needed"
-              : mode === "timeline"
-                ? "Time to target"
-                : "One video"}
-          </span>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span
+              id="watch-outcome-heading"
+              className="ui-label w-fit rounded-md bg-accent-strong px-2.5 py-1 text-[11px] text-white"
+            >
+              {mode === "views"
+                ? "Views needed"
+                : mode === "timeline"
+                  ? "Time to target"
+                  : "One video"}
+            </span>
+            {result.ok ? (
+              <button
+                type="button"
+                onClick={handleCopySummary}
+                className="inline-flex items-center gap-1.5 rounded-lg border border-border/80 bg-background px-2.5 py-1.5 text-[12px] font-semibold text-foreground transition hover:border-zinc-400"
+              >
+                {copied ? (
+                  <Check className="size-3.5" aria-hidden="true" />
+                ) : (
+                  <Copy className="size-3.5" aria-hidden="true" />
+                )}
+                {copied ? "Copied" : "Copy summary"}
+              </button>
+            ) : null}
+          </div>
 
           {!result.ok ? (
             <p className="text-[15px] leading-relaxed text-muted">

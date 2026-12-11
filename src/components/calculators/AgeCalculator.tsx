@@ -1,14 +1,22 @@
 "use client";
 
-import { useMemo, useState, useSyncExternalStore } from "react";
+import { Suspense, useMemo, useState, useSyncExternalStore } from "react";
+import { useSearchParams } from "next/navigation";
 import { format, subYears } from "date-fns";
-import { Cake, CalendarDays, RefreshCw } from "lucide-react";
+import { Cake, CalendarDays, Check, Link2, RefreshCw } from "lucide-react";
 import { calculateAge, toDateInputValue } from "@/lib/age";
 import { dayOfWeekLabel, parseDateInput } from "@/lib/date-span";
 import { CATEGORY_THEME, getCategoryTheme } from "@/lib/calculators";
 import { DatePickerField } from "@/components/ui/DatePickerField";
 
 const dateTheme = CATEGORY_THEME[getCategoryTheme("date-time")];
+
+const DATE_PARAM = /^\d{4}-\d{2}-\d{2}$/;
+
+function readShareDate(raw: string | null): string | null {
+  if (!raw || !DATE_PARAM.test(raw)) return null;
+  return parseDateInput(raw) ? raw : null;
+}
 
 /** Stable client "now" for defaults without hydration mismatch. */
 let cachedClientNow: Date | null = null;
@@ -30,10 +38,32 @@ function useClientNow(): Date | null {
  * Interactive age calculator — DOB + age-at date, live results in the browser.
  */
 export function AgeCalculator() {
+  return (
+    <Suspense fallback={<AgeCalculatorFallback />}>
+      <AgeCalculatorInner />
+    </Suspense>
+  );
+}
+
+function AgeCalculatorFallback() {
+  return (
+    <div className="rounded-xl border border-border/80 bg-panel p-5 text-[14px] text-muted shadow-card sm:p-6">
+      Loading age calculator…
+    </div>
+  );
+}
+
+function AgeCalculatorInner() {
+  const searchParams = useSearchParams();
   const clientNow = useClientNow();
-  const [birthDate, setBirthDate] = useState<string | null>(null);
-  const [ageAtDate, setAgeAtDate] = useState<string | null>(null);
+  const [birthDate, setBirthDate] = useState<string | null>(() =>
+    readShareDate(searchParams.get("dob")),
+  );
+  const [ageAtDate, setAgeAtDate] = useState<string | null>(() =>
+    readShareDate(searchParams.get("at")),
+  );
   const [showAltUnits, setShowAltUnits] = useState(false);
+  const [linkCopied, setLinkCopied] = useState(false);
 
   const effectiveAgeAt =
     ageAtDate ?? (clientNow ? toDateInputValue(clientNow) : "");
@@ -65,15 +95,44 @@ export function AgeCalculator() {
     }
   }
 
+  async function handleCopyShareLink() {
+    if (!effectiveBirth || !effectiveAgeAt) return;
+    const url = new URL(window.location.href);
+    url.searchParams.set("dob", effectiveBirth);
+    url.searchParams.set("at", effectiveAgeAt);
+    try {
+      await navigator.clipboard.writeText(url.toString());
+      setLinkCopied(true);
+      window.setTimeout(() => setLinkCopied(false), 2000);
+    } catch {
+      setLinkCopied(false);
+    }
+  }
+
   const result = calculation?.ok ? calculation.result : null;
   const error = calculation && !calculation.ok ? calculation.error : null;
 
   return (
     <div className="space-y-6">
-      <p className="text-[13px] leading-relaxed text-muted">
-        Your inputs stay in your browser. They are never sent to our servers or
-        stored.
-      </p>
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <p className="text-[13px] leading-relaxed text-muted">
+          Your inputs stay in your browser. They are never sent to our servers or
+          stored.
+        </p>
+        <button
+          type="button"
+          onClick={handleCopyShareLink}
+          disabled={!effectiveBirth || !effectiveAgeAt}
+          className="inline-flex items-center gap-1.5 rounded-lg border border-border/80 bg-background px-2.5 py-1.5 text-[12px] font-semibold text-foreground transition hover:border-zinc-400 disabled:cursor-not-allowed disabled:opacity-50"
+        >
+          {linkCopied ? (
+            <Check className="size-3.5" aria-hidden="true" />
+          ) : (
+            <Link2 className="size-3.5" aria-hidden="true" />
+          )}
+          {linkCopied ? "Link copied" : "Copy shareable link"}
+        </button>
+      </div>
 
       <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
         <section

@@ -6,7 +6,7 @@ import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { LastReviewed } from "@/components/layout/LastReviewed";
-import { findCalculatorByHref } from "@/lib/calculators";
+import { findCalculatorByHref, pageUpdatedAt } from "@/lib/calculators";
 import { SHOW_STATE_TAX_PILOT } from "@/lib/state-tax/config";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 
@@ -133,6 +133,8 @@ const breadcrumbJsonLd = {
 };
 
 export default function PercentageCalculatorPage() {
+  const lastUpdated = pageUpdatedAt(PAGE_PATH);
+
   return (
     <>
       <script
@@ -177,6 +179,21 @@ export default function PercentageCalculatorPage() {
             Find what is 15% of 200, what percent one number is of another,
             percentage increase or decrease, and the original whole when you
             only know a percent of it — with a clear worked step every time.
+            Working with measurements too? You can{" "}
+            <Link
+              href="/math/unit-converter"
+              className="font-medium text-foreground underline underline-offset-2"
+            >
+              convert cm to inches with the Unit Converter
+            </Link>
+            , or see how many views and watch hours you need with the{" "}
+            <Link
+              href="/creators/youtube-watch-time-calculator"
+              className="font-medium text-foreground underline underline-offset-2"
+            >
+              YouTube Watch Time Calculator
+            </Link>
+            .
           </p>
         </header>
 
@@ -592,6 +609,11 @@ export default function PercentageCalculatorPage() {
 
             </div>
           </section>
+
+          <p className="text-[12px] text-zinc-600">
+            Last updated:{" "}
+            <time dateTime={lastUpdated}>{lastUpdated}</time>
+          </p>
         </article>
       </main>
       <Footer />

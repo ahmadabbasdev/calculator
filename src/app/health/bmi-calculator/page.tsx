@@ -5,8 +5,10 @@ import { BmiCalculator } from "@/components/calculators/BmiCalculator";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
+import { EmbedCalculatorBox } from "@/components/seo/EmbedCalculatorBox";
 import { LastReviewed } from "@/components/layout/LastReviewed";
-import { findCalculatorByHref } from "@/lib/calculators";
+import { findCalculatorByHref, pageUpdatedAt } from "@/lib/calculators";
+import { formatWeight, healthyWeightRowsByHeight } from "@/lib/utils/bmi";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 
 const PAGE_PATH = "/health/bmi-calculator";
@@ -143,7 +145,7 @@ const breadcrumbJsonLd = {
 };
 
 export default function BmiCalculatorPage() {
-  const lastUpdated = new Date().toISOString().slice(0, 10);
+  const lastUpdated = pageUpdatedAt(PAGE_PATH);
 
   return (
     <>
@@ -395,6 +397,68 @@ export default function BmiCalculatorPage() {
             </p>
           </section>
 
+          <section aria-labelledby="healthy-weight-heading">
+            <div className="mb-6 max-w-3xl">
+              <h2
+                id="healthy-weight-heading"
+                className="text-xl font-semibold tracking-tight text-foreground sm:text-2xl"
+              >
+                Healthy Weight Range by Height
+              </h2>
+              <p className="mt-2 text-[15px] leading-relaxed text-muted">
+                Weights that fall in the standard (WHO) normal BMI range of
+                18.5 to 24.9 for adult heights from 150 to 190 cm. This is a
+                general reference only, not medical advice — body composition,
+                age, and health conditions all matter, so talk with a
+                healthcare professional about your own target.
+              </p>
+            </div>
+            <div className="overflow-x-auto rounded-xl border border-border/80">
+              <table className="min-w-[28rem] w-full border-collapse text-left text-[14px]">
+                <caption className="sr-only">
+                  Healthy weight range in kilograms for heights 150 to 190
+                  centimeters (BMI 18.5 to 24.9)
+                </caption>
+                <thead>
+                  <tr className="border-b border-border bg-stone-50 text-[12px] font-semibold text-zinc-700">
+                    <th scope="col" className="px-4 py-3">
+                      Height
+                    </th>
+                    <th scope="col" className="px-4 py-3">
+                      Min kg (BMI 18.5)
+                    </th>
+                    <th scope="col" className="px-4 py-3">
+                      Max kg (BMI 24.9)
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {healthyWeightRowsByHeight().map((row) => (
+                    <tr
+                      key={row.heightCm}
+                      className="border-b border-border/70 last:border-0"
+                    >
+                      <td className="px-4 py-3 font-medium text-foreground tabular-nums">
+                        {row.heightCm} cm
+                      </td>
+                      <td className="px-4 py-3 text-zinc-700 tabular-nums">
+                        {formatWeight(row.minKg, "metric")}
+                      </td>
+                      <td className="px-4 py-3 text-zinc-700 tabular-nums">
+                        {formatWeight(row.maxKg, "metric")}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p className="mt-3 max-w-3xl text-[13px] leading-relaxed text-zinc-600">
+              BMI does not measure body fat directly and may not suit athletes,
+              older adults, or children. This table is for general information
+              and is not medical advice.
+            </p>
+          </section>
+
           <section aria-labelledby="limitations-heading">
             <div className="mb-6 max-w-3xl">
               <h2
@@ -566,6 +630,11 @@ export default function BmiCalculatorPage() {
               </Link>
             </div>
           </section>
+
+          <EmbedCalculatorBox
+            path="/health/bmi-calculator"
+            name="BMI Calculator"
+          />
         </article>
       </main>
       <Footer />

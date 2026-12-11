@@ -72,7 +72,9 @@ describe("published state pages (pilot on)", () => {
       expect(entry).toBeTruthy();
       const state = published.find((s) => s.code === item.code)!;
       expect(
-        entry!.lastModified.toISOString().startsWith(state.lastVerified),
+        entry!.lastModified
+          .toISOString()
+          .startsWith(state.updatedAt ?? state.lastVerified),
       ).toBe(true);
     }
 

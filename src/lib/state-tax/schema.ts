@@ -100,6 +100,11 @@ export const stateTaxDataSchema = z
     lastVerified: z
       .string()
       .regex(/^\d{4}-\d{2}-\d{2}$/, "lastVerified must be YYYY-MM-DD"),
+    /** Content-change date. Sitemap lastmod and "Last updated" use this when set. */
+    updatedAt: z
+      .string()
+      .regex(/^\d{4}-\d{2}-\d{2}$/, "updatedAt must be YYYY-MM-DD")
+      .optional(),
     verified: z.boolean(),
   })
   .superRefine((data, ctx) => {

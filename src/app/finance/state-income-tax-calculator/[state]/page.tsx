@@ -6,6 +6,7 @@ import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { LastReviewed } from "@/components/layout/LastReviewed";
+import { EmbedCalculatorBox } from "@/components/seo/EmbedCalculatorBox";
 import {
   buildStateEditorial,
   buildStateFaqs,
@@ -29,6 +30,8 @@ import {
   personalExemptionForStatus,
 } from "@/lib/state-tax/schema";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
+import { formatMoney, fromCents } from "@/lib/utils/money";
+import { calculateStateIncomeTax } from "@/lib/utils/state-tax";
 
 type PageProps = {
   params: Promise<{ state: string }>;
@@ -93,6 +96,21 @@ export default async function StateIncomeTaxStatePage({ params }: PageProps) {
   const peers = published
     .filter((item) => item.code !== state.code)
     .slice(0, 2);
+  const comparisonRows =
+    state.code === "IL"
+      ? (["single", "married_joint"] as const).flatMap((filingStatus) =>
+          ([40_000, 80_000, 150_000] as const).map((gross) => ({
+            gross,
+            filingStatus,
+            result: calculateStateIncomeTax({
+              grossIncome: gross,
+              filingStatus,
+              pretaxDeductions: 0,
+              state,
+            }),
+          })),
+        )
+      : [];
   const canonical = `${SITE_URL}${stateHref(state)}`;
 
   const webApplicationJsonLd = {
@@ -567,6 +585,90 @@ export default async function StateIncomeTaxStatePage({ params }: PageProps) {
                 official figures with your state&apos;s revenue department or a
                 tax professional.
               </p>
+              <p className="mt-2 text-[12px] text-zinc-600">
+                Last updated:{" "}
+                <time dateTime={state.updatedAt ?? state.lastVerified}>
+                  {state.updatedAt ?? state.lastVerified}
+                </time>
+              </p>
+            </section>
+          ) : null}
+
+          {state.code === "IL" ? (
+            <section
+              aria-labelledby="il-comparison-heading"
+              data-section="il-comparison"
+              className="max-w-3xl"
+            >
+              <h2
+                id="il-comparison-heading"
+                className="text-xl font-semibold tracking-tight text-foreground sm:text-2xl"
+              >
+                Illinois income tax by filing status
+              </h2>
+              <p className="mt-2 text-[15px] leading-relaxed text-muted">
+                Estimated {state.name} state income tax for single and married
+                filing jointly at three gross income levels, with no pre-tax
+                deductions.
+              </p>
+              <div className="mt-4 overflow-x-auto rounded-xl border border-border/80">
+                <table className="min-w-[32rem] w-full border-collapse text-left text-[14px]">
+                  <caption className="sr-only">
+                    Estimated Illinois state income tax by gross income and
+                    filing status
+                  </caption>
+                  <thead>
+                    <tr className="border-b border-border bg-stone-50 text-[12px] font-semibold text-zinc-700">
+                      <th scope="col" className="px-4 py-3">
+                        Gross income
+                      </th>
+                      <th scope="col" className="px-4 py-3">
+                        Filing status
+                      </th>
+                      <th scope="col" className="px-4 py-3">
+                        Estimated IL tax
+                      </th>
+                      <th scope="col" className="px-4 py-3">
+                        Effective rate
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {comparisonRows.map((row) =>
+                      row.result.ok ? (
+                        <tr
+                          key={`${row.filingStatus}-${row.gross}`}
+                          className="border-b border-border/70 last:border-0"
+                        >
+                          <td className="px-4 py-3 font-medium text-foreground tabular-nums">
+                            {formatMoney(row.gross, "USD", {
+                              maximumFractionDigits: 0,
+                            })}
+                          </td>
+                          <td className="px-4 py-3 text-zinc-700">
+                            {FILING_STATUSES.find(
+                              (status) => status.id === row.filingStatus,
+                            )?.label ?? row.filingStatus}
+                          </td>
+                          <td className="px-4 py-3 text-zinc-700 tabular-nums">
+                            {formatMoney(fromCents(row.result.taxCents), "USD")}
+                          </td>
+                          <td className="px-4 py-3 text-zinc-700 tabular-nums">
+                            {formatRatePercent(row.result.effectiveRate)}
+                          </td>
+                        </tr>
+                      ) : null,
+                    )}
+                  </tbody>
+                </table>
+              </div>
+              <p className="mt-3 text-[13px] leading-relaxed text-zinc-600">
+                State tax only, tax year {state.taxYear}. Estimates for general
+                information only — not tax advice. Federal tax, FICA, local
+                taxes, credits and withholding are not included. Check official
+                figures with the Illinois Department of Revenue or a tax
+                professional.
+              </p>
             </section>
           ) : null}
 
@@ -630,6 +732,11 @@ export default async function StateIncomeTaxStatePage({ params }: PageProps) {
               ))}
             </div>
           </section>
+
+          <EmbedCalculatorBox
+            path={stateHref(state)}
+            name={`${state.name} State Income Tax Calculator`}
+          />
         </article>
       </main>
       <Footer />

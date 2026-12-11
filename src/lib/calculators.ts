@@ -157,18 +157,26 @@ export type CalculatorListing = {
   icon: LucideIcon;
   status: CalculatorStatus;
   /**
-   * Fixed ISO date (YYYY-MM-DD) the tool went live. Drives the New badge and
-   * sitemap lastmod — never `new Date()`, which resets on every build.
+   * Fixed ISO date (YYYY-MM-DD) the tool went live. Drives the New badge only.
+   * Never `new Date()`, which resets on every build.
    */
   addedAt: string;
+  /**
+   * Fixed ISO date (YYYY-MM-DD) of the last content change.
+   * The page "Last updated" text and the sitemap lastmod both use this value.
+   * Change it only when the page content changes. Do not set it to today's date
+   * automatically.
+   */
+  updatedAt: string;
   /**
    * Optional ISO date (YYYY-MM-DD). When set, the tool stays hidden from live
    * surfaces until that calendar day (UTC date comparison).
    */
   publishAt?: string;
   /**
-   * ISO date (YYYY-MM-DD) of the last human content/data review.
-   * Shown on the tool page when set — not the build date.
+   * ISO date (YYYY-MM-DD) of the last human review.
+   * Shown as "Last reviewed" when set. Not the content-change date and not
+   * the build date.
    */
   reviewedAt?: string;
   /** Shown in the homepage popular strip when true. */
@@ -328,6 +336,7 @@ function palworldBreedingListing(): CalculatorListing {
     icon: Gamepad2,
     status: verified ? "live" : "draft",
     addedAt: "2026-11-05",
+    updatedAt: "2026-11-05",
   };
 }
 
@@ -343,6 +352,7 @@ function stateIncomeTaxListing(): CalculatorListing {
     icon: Landmark,
     status: live ? "live" : "draft",
     addedAt: "2026-11-03",
+    updatedAt: "2026-11-04",
     reviewedAt: live ? "2026-11-04" : undefined,
   };
 }
@@ -381,6 +391,7 @@ export const CALCULATOR_CATEGORIES: CalculatorCategory[] = [
         icon: CalendarRange,
         status: "live",
         addedAt: "2026-06-01",
+        updatedAt: "2026-12-11",
         reviewedAt: "2026-06-01",
         popular: true,
       },
@@ -394,6 +405,7 @@ export const CALCULATOR_CATEGORIES: CalculatorCategory[] = [
         icon: CalendarDays,
         status: "live",
         addedAt: "2026-06-01",
+        updatedAt: "2026-12-11",
         reviewedAt: "2026-12-08",
         popular: true,
       },
@@ -407,6 +419,7 @@ export const CALCULATOR_CATEGORIES: CalculatorCategory[] = [
         icon: Briefcase,
         status: "live",
         addedAt: "2026-06-15",
+        updatedAt: "2026-06-15",
         reviewedAt: "2026-06-15",
         popular: true,
       },
@@ -420,6 +433,7 @@ export const CALCULATOR_CATEGORIES: CalculatorCategory[] = [
         icon: CalendarPlus,
         status: "live",
         addedAt: "2026-07-01",
+        updatedAt: "2026-07-01",
         reviewedAt: "2026-07-01",
       },
       {
@@ -432,6 +446,7 @@ export const CALCULATOR_CATEGORIES: CalculatorCategory[] = [
         icon: Clock,
         status: "live",
         addedAt: "2026-11-02",
+        updatedAt: "2026-11-04",
         reviewedAt: "2026-11-04",
       },
     ],
@@ -454,6 +469,7 @@ export const CALCULATOR_CATEGORIES: CalculatorCategory[] = [
         icon: ChartColumn,
         status: "live",
         addedAt: "2026-11-15",
+        updatedAt: "2026-11-15",
       },
       {
         id: "gold-value",
@@ -465,6 +481,7 @@ export const CALCULATOR_CATEGORIES: CalculatorCategory[] = [
         icon: Gem,
         status: "live",
         addedAt: "2026-11-25",
+        updatedAt: "2026-11-25",
       },
       {
         id: "loan-payment",
@@ -476,7 +493,8 @@ export const CALCULATOR_CATEGORIES: CalculatorCategory[] = [
         icon: DollarSign,
         status: "live",
         addedAt: "2026-09-20",
-        reviewedAt: "2026-12-11",
+        updatedAt: "2026-12-11",
+        reviewedAt: "2026-12-08",
       },
       {
         id: "debt-payoff",
@@ -488,6 +506,7 @@ export const CALCULATOR_CATEGORIES: CalculatorCategory[] = [
         icon: Scale,
         status: "live",
         addedAt: "2026-11-10",
+        updatedAt: "2026-11-10",
       },
       stateIncomeTaxListing(),
       {
@@ -500,6 +519,7 @@ export const CALCULATOR_CATEGORIES: CalculatorCategory[] = [
         icon: Percent,
         status: "live",
         addedAt: "2026-09-25",
+        updatedAt: "2026-12-11",
         reviewedAt: "2026-09-25",
       },
       {
@@ -512,6 +532,7 @@ export const CALCULATOR_CATEGORIES: CalculatorCategory[] = [
         icon: PiggyBank,
         status: "live",
         addedAt: "2026-10-05",
+        updatedAt: "2026-10-05",
         reviewedAt: "2026-10-05",
       },
       {
@@ -524,6 +545,7 @@ export const CALCULATOR_CATEGORIES: CalculatorCategory[] = [
         icon: ClipboardList,
         status: "live",
         addedAt: "2026-11-07",
+        updatedAt: "2026-11-07",
       },
       {
         id: "salary-to-hourly",
@@ -535,6 +557,7 @@ export const CALCULATOR_CATEGORIES: CalculatorCategory[] = [
         icon: Wallet,
         status: "live",
         addedAt: "2026-10-30",
+        updatedAt: "2026-12-11",
         reviewedAt: "2026-11-04",
       },
       {
@@ -547,6 +570,7 @@ export const CALCULATOR_CATEGORIES: CalculatorCategory[] = [
         icon: Briefcase,
         status: "live",
         addedAt: "2026-11-10",
+        updatedAt: "2026-11-10",
       },
       {
         id: "vat-gst",
@@ -558,6 +582,7 @@ export const CALCULATOR_CATEGORIES: CalculatorCategory[] = [
         icon: Receipt,
         status: "live",
         addedAt: "2026-11-07",
+        updatedAt: "2026-11-07",
       },
       {
         id: "profit-margin",
@@ -569,6 +594,7 @@ export const CALCULATOR_CATEGORIES: CalculatorCategory[] = [
         icon: ChartColumn,
         status: "live",
         addedAt: "2026-11-23",
+        updatedAt: "2026-11-23",
       },
       {
         id: "zakat",
@@ -580,6 +606,7 @@ export const CALCULATOR_CATEGORIES: CalculatorCategory[] = [
         icon: HandCoins,
         status: "live",
         addedAt: "2026-11-03",
+        updatedAt: "2026-11-04",
         reviewedAt: "2026-11-04",
       },
     ],
@@ -603,7 +630,8 @@ export const CALCULATOR_CATEGORIES: CalculatorCategory[] = [
         icon: Activity,
         status: "live",
         addedAt: "2026-09-15",
-        reviewedAt: "2026-12-11",
+        updatedAt: "2026-12-11",
+        reviewedAt: "2026-12-08",
       },
       {
         id: "calorie",
@@ -615,6 +643,7 @@ export const CALCULATOR_CATEGORIES: CalculatorCategory[] = [
         icon: HeartPulse,
         status: "live",
         addedAt: "2026-09-18",
+        updatedAt: "2026-12-11",
         reviewedAt: "2026-09-18",
       },
       {
@@ -627,6 +656,7 @@ export const CALCULATOR_CATEGORIES: CalculatorCategory[] = [
         icon: Timer,
         status: "live",
         addedAt: "2026-11-11",
+        updatedAt: "2026-11-11",
       },
       {
         id: "pace-chart",
@@ -638,6 +668,7 @@ export const CALCULATOR_CATEGORIES: CalculatorCategory[] = [
         icon: Table2,
         status: "live",
         addedAt: "2026-11-11",
+        updatedAt: "2026-11-11",
       },
       {
         id: "race-time-predictor",
@@ -649,6 +680,7 @@ export const CALCULATOR_CATEGORIES: CalculatorCategory[] = [
         icon: Flag,
         status: "live",
         addedAt: "2026-11-11",
+        updatedAt: "2026-11-11",
       },
       {
         id: "steps-to-distance",
@@ -660,6 +692,7 @@ export const CALCULATOR_CATEGORIES: CalculatorCategory[] = [
         icon: Footprints,
         status: "live",
         addedAt: "2026-11-11",
+        updatedAt: "2026-11-11",
       },
       {
         id: "ovulation",
@@ -671,7 +704,8 @@ export const CALCULATOR_CATEGORIES: CalculatorCategory[] = [
         icon: CalendarDays,
         status: "live",
         addedAt: "2026-11-06",
-        reviewedAt: new Date().toISOString().slice(0, 10),
+        updatedAt: "2026-11-06",
+        reviewedAt: "2026-11-06",
       },
       {
         id: "due-date",
@@ -683,6 +717,7 @@ export const CALCULATOR_CATEGORIES: CalculatorCategory[] = [
         icon: Baby,
         status: "live",
         addedAt: "2026-09-22",
+        updatedAt: "2026-09-22",
         reviewedAt: "2026-09-22",
       },
     ],
@@ -704,6 +739,7 @@ export const CALCULATOR_CATEGORIES: CalculatorCategory[] = [
         icon: Percent,
         status: "live",
         addedAt: "2026-06-01",
+        updatedAt: "2026-12-11",
         reviewedAt: "2026-12-08",
         popular: true,
       },
@@ -717,6 +753,7 @@ export const CALCULATOR_CATEGORIES: CalculatorCategory[] = [
         icon: ClipboardList,
         status: "live",
         addedAt: "2026-11-06",
+        updatedAt: "2026-11-06",
       },
       {
         id: "average",
@@ -728,6 +765,7 @@ export const CALCULATOR_CATEGORIES: CalculatorCategory[] = [
         icon: Sigma,
         status: "live",
         addedAt: "2026-07-15",
+        updatedAt: "2026-07-15",
         reviewedAt: "2026-07-15",
       },
       {
@@ -740,6 +778,7 @@ export const CALCULATOR_CATEGORIES: CalculatorCategory[] = [
         icon: ChartColumn,
         status: "live",
         addedAt: "2026-10-29",
+        updatedAt: "2026-11-04",
         reviewedAt: "2026-11-04",
       },
       {
@@ -753,6 +792,7 @@ export const CALCULATOR_CATEGORIES: CalculatorCategory[] = [
         icon: Ruler,
         status: "live",
         addedAt: "2026-07-20",
+        updatedAt: "2026-12-11",
         reviewedAt: "2026-12-08",
       },
       {
@@ -765,6 +805,7 @@ export const CALCULATOR_CATEGORIES: CalculatorCategory[] = [
         icon: Scale,
         status: "live",
         addedAt: "2026-06-01",
+        updatedAt: "2026-06-01",
         reviewedAt: "2026-06-01",
       },
     ],
@@ -787,6 +828,7 @@ export const CALCULATOR_CATEGORIES: CalculatorCategory[] = [
         icon: Thermometer,
         status: "live",
         addedAt: "2026-11-12",
+        updatedAt: "2026-11-12",
       },
       {
         id: "solar-panel",
@@ -798,6 +840,7 @@ export const CALCULATOR_CATEGORIES: CalculatorCategory[] = [
         icon: Sun,
         status: "live",
         addedAt: "2026-11-12",
+        updatedAt: "2026-11-12",
       },
       {
         id: "battery-backup",
@@ -809,6 +852,7 @@ export const CALCULATOR_CATEGORIES: CalculatorCategory[] = [
         icon: Battery,
         status: "live",
         addedAt: "2026-11-13",
+        updatedAt: "2026-11-13",
       },
       {
         id: "electricity-cost",
@@ -820,6 +864,7 @@ export const CALCULATOR_CATEGORIES: CalculatorCategory[] = [
         icon: Zap,
         status: "live",
         addedAt: "2026-11-13",
+        updatedAt: "2026-11-13",
       },
       {
         id: "watts-to-amps",
@@ -831,6 +876,7 @@ export const CALCULATOR_CATEGORIES: CalculatorCategory[] = [
         icon: Activity,
         status: "live",
         addedAt: "2026-11-28",
+        updatedAt: "2026-11-28",
       },
       {
         id: "generator-size",
@@ -842,6 +888,7 @@ export const CALCULATOR_CATEGORIES: CalculatorCategory[] = [
         icon: Gauge,
         status: "live",
         addedAt: "2026-11-29",
+        updatedAt: "2026-11-29",
       },
       {
         id: "voltage-drop",
@@ -853,6 +900,7 @@ export const CALCULATOR_CATEGORIES: CalculatorCategory[] = [
         icon: Cable,
         status: "live",
         addedAt: "2026-11-29",
+        updatedAt: "2026-11-29",
       },
     ],
   },
@@ -874,6 +922,7 @@ export const CALCULATOR_CATEGORIES: CalculatorCategory[] = [
         icon: LandPlot,
         status: "live",
         addedAt: "2026-11-15",
+        updatedAt: "2026-11-15",
       },
       {
         id: "fuel-cost",
@@ -885,6 +934,7 @@ export const CALCULATOR_CATEGORIES: CalculatorCategory[] = [
         icon: Fuel,
         status: "live",
         addedAt: "2026-11-15",
+        updatedAt: "2026-11-15",
       },
     ],
   },
@@ -906,7 +956,7 @@ export const CALCULATOR_CATEGORIES: CalculatorCategory[] = [
         icon: Video,
         status: "live",
         addedAt: "2026-11-18",
-        reviewedAt: new Date().toISOString().slice(0, 10),
+        updatedAt: "2026-12-11",
       },
     ],
   },
@@ -935,6 +985,18 @@ export function findCalculatorByHref(
   href: string,
 ): (CalculatorListing & { href: string }) | undefined {
   return LIVE_CALCULATORS.find((tool) => tool.href === href);
+}
+
+/**
+ * Static content date for a live tool page.
+ * "Last updated" and sitemap lastmod both come from `updatedAt`.
+ */
+export function pageUpdatedAt(href: string): string {
+  const updatedAt = findCalculatorByHref(href)?.updatedAt;
+  if (!updatedAt) {
+    throw new Error(`Missing updatedAt for ${href}`);
+  }
+  return updatedAt;
 }
 
 export const TOTAL_CALCULATOR_COUNT = ALL_CALCULATORS.length;

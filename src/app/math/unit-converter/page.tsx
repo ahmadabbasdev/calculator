@@ -2,11 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ChevronDown, Ruler } from "lucide-react";
 import { UnitConverter } from "@/components/calculators/UnitConverter";
+import { EmbedCalculatorBox } from "@/components/seo/EmbedCalculatorBox";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { LastReviewed } from "@/components/layout/LastReviewed";
-import { findCalculatorByHref } from "@/lib/calculators";
+import { findCalculatorByHref, pageUpdatedAt } from "@/lib/calculators";
 import { COMMON_CONVERSIONS } from "@/lib/utils/unit-conversion";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 
@@ -133,6 +134,8 @@ const breadcrumbJsonLd = {
 };
 
 export default function UnitConverterPage() {
+  const lastUpdated = pageUpdatedAt(PAGE_PATH);
+
   return (
     <>
       <script
@@ -197,10 +200,12 @@ export default function UnitConverterPage() {
         <LastReviewed reviewedAt={findCalculatorByHref(PAGE_PATH)?.reviewedAt} />
 
 
-        <UnitConverter />
+        <div className="no-print">
+          <UnitConverter />
+        </div>
 
         <article className="mt-20 space-y-20">
-          <section aria-labelledby="how-to-use-heading">
+          <section aria-labelledby="how-to-use-heading" className="no-print">
             <div className="mb-6 max-w-3xl">
               <h2
                 id="how-to-use-heading"
@@ -233,7 +238,10 @@ export default function UnitConverterPage() {
             </ol>
           </section>
 
-          <section aria-labelledby="common-conversions-heading">
+          <section
+            aria-labelledby="common-conversions-heading"
+            className="print-only-block"
+          >
             <div className="mb-6 max-w-3xl">
               <h2
                 id="common-conversions-heading"
@@ -288,7 +296,7 @@ export default function UnitConverterPage() {
             </div>
           </section>
 
-          <section aria-labelledby="metric-imperial-heading">
+          <section aria-labelledby="metric-imperial-heading" className="no-print">
             <div className="mb-6 max-w-3xl">
               <h2
                 id="metric-imperial-heading"
@@ -329,7 +337,7 @@ export default function UnitConverterPage() {
 
           <section
             aria-labelledby="faq-heading"
-            className="rounded-xl border border-border/80 bg-panel p-5 shadow-card sm:p-7"
+            className="no-print rounded-xl border border-border/80 bg-panel p-5 shadow-card sm:p-7"
           >
             <div className="mb-6 max-w-3xl">
               <h2
@@ -360,7 +368,7 @@ export default function UnitConverterPage() {
             </div>
           </section>
 
-          <section aria-labelledby="related-heading">
+          <section aria-labelledby="related-heading" className="no-print">
             <div className="mb-4 max-w-3xl">
               <h2
                 id="related-heading"
@@ -448,6 +456,16 @@ export default function UnitConverterPage() {
               </Link>
             </div>
           </section>
+
+          <p className="no-print text-[12px] text-zinc-600">
+            Last updated:{" "}
+            <time dateTime={lastUpdated}>{lastUpdated}</time>
+          </p>
+
+          <EmbedCalculatorBox
+            path="/math/unit-converter"
+            name="Unit Converter"
+          />
         </article>
       </main>
       <Footer />

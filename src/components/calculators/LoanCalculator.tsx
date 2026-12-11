@@ -2,7 +2,7 @@
 
 import { useEffect, useId, useMemo, useState } from "react";
 import { format } from "date-fns";
-import { DollarSign, RefreshCw } from "lucide-react";
+import { DollarSign, Download, Printer, RefreshCw } from "lucide-react";
 import { DatePickerField } from "@/components/ui/DatePickerField";
 import {
   CURRENCY_OPTIONS,
@@ -17,6 +17,7 @@ import {
   type InterestMethod,
   type LoanScheduleResult,
 } from "@/lib/utils/loan";
+import { csvSafeCell } from "@/lib/utils/debt-payoff";
 
 function toDateInputValueLocal(date: Date): string {
   const y = date.getFullYear();
@@ -89,7 +90,7 @@ export function LoanCalculator() {
     <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
       <section
         aria-labelledby="loan-input-heading"
-        className="flex flex-col gap-4 lg:col-span-5"
+        className="no-print flex flex-col gap-4 lg:col-span-5"
       >
         <div className="flex flex-col gap-5 rounded-xl border border-border/80 bg-panel p-5 shadow-card sm:p-6">
           <div className="flex items-center justify-between border-b border-border pb-3">
@@ -319,6 +320,7 @@ export function LoanCalculator() {
 
           {result.ok ? (
             <div className="animate-fade-in flex flex-col gap-5">
+              <div className="no-print flex flex-col gap-5">
               {result.highRateWarning ? (
                 <p className="text-[13px] leading-relaxed text-zinc-700">
                   This rate is above {RATE_HIGH_WARNING}%. That looks unusually
@@ -421,6 +423,7 @@ export function LoanCalculator() {
                 yearly={result.schedule.yearly}
                 currencyId={currencyId}
               />
+              </div>
 
               <AmortizationTable
                 schedule={result.schedule}
@@ -428,7 +431,7 @@ export function LoanCalculator() {
                 money={money}
               />
 
-              <p className="text-[12px] leading-relaxed text-zinc-600">
+              <p className="no-print text-[12px] leading-relaxed text-zinc-600">
                 This calculator provides general information and estimates only.
                 It is not financial advice or a loan offer. Check the terms with
                 your lender or a qualified financial adviser.
@@ -538,6 +541,24 @@ function PaymentChart({
   );
 }
 
+function yearlyScheduleToCsv(schedule: LoanScheduleResult): string {
+  const header = ["Year", "Principal", "Interest", "Ending balance"];
+  const lines = [header.map(csvSafeCell).join(",")];
+  for (const year of schedule.yearly) {
+    lines.push(
+      [
+        year.year,
+        fromCents(year.principalCents).toFixed(2),
+        fromCents(year.interestCents).toFixed(2),
+        fromCents(year.endingBalanceCents).toFixed(2),
+      ]
+        .map(csvSafeCell)
+        .join(","),
+    );
+  }
+  return `${lines.join("\n")}\n`;
+}
+
 function AmortizationTable({
   schedule,
   startDate,
@@ -558,11 +579,43 @@ function AmortizationTable({
     });
   }
 
+  function handleDownloadCsv() {
+    const blob = new Blob([yearlyScheduleToCsv(schedule)], {
+      type: "text/csv;charset=utf-8",
+    });
+    const url = URL.createObjectURL(blob);
+    const anchor = document.createElement("a");
+    anchor.href = url;
+    anchor.download = "loan-amortization-schedule.csv";
+    anchor.click();
+    URL.revokeObjectURL(url);
+  }
+
   return (
-    <div>
-      <h3 className="mb-2 text-[13px] font-semibold text-foreground">
-        Amortization schedule
-      </h3>
+    <div id="loan-amortization-schedule" className="print-only-block">
+      <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+        <h3 className="text-[13px] font-semibold text-foreground">
+          Amortization schedule
+        </h3>
+        <div className="no-print flex flex-wrap gap-2">
+          <button
+            type="button"
+            onClick={handleDownloadCsv}
+            className="inline-flex items-center gap-1.5 rounded-lg border border-border/80 bg-background px-2.5 py-1.5 text-[12px] font-semibold text-foreground transition hover:border-zinc-400"
+          >
+            <Download className="size-3.5" aria-hidden="true" />
+            Download schedule (CSV)
+          </button>
+          <button
+            type="button"
+            onClick={() => window.print()}
+            className="inline-flex items-center gap-1.5 rounded-lg border border-border/80 bg-background px-2.5 py-1.5 text-[12px] font-semibold text-foreground transition hover:border-zinc-400"
+          >
+            <Printer className="size-3.5" aria-hidden="true" />
+            Print schedule
+          </button>
+        </div>
+      </div>
       <div className="overflow-x-auto rounded-lg border border-border/70">
         <table className="min-w-[28rem] w-full border-collapse text-left text-[13px]">
           <caption className="sr-only">

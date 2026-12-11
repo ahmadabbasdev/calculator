@@ -55,6 +55,35 @@ export const ASIAN_BMI_CATEGORIES: BmiCategory[] = [
 export const HEALTHY_BMI_MIN = 18.5;
 export const HEALTHY_BMI_MAX = 24.9;
 
+/** Weight (kg) for a BMI at height in centimeters: BMI × height(m)². */
+export function weightKgForBmi(heightCm: number, bmi: number): number {
+  const heightM = heightCm / 100;
+  return bmi * heightM * heightM;
+}
+
+export type HealthyWeightRow = {
+  heightCm: number;
+  minKg: number;
+  maxKg: number;
+};
+
+/** WHO normal BMI 18.5–24.9 weight range for heights 150–190 cm (5 cm steps). */
+export function healthyWeightRowsByHeight(
+  fromCm = 150,
+  toCm = 190,
+  stepCm = 5,
+): HealthyWeightRow[] {
+  const rows: HealthyWeightRow[] = [];
+  for (let heightCm = fromCm; heightCm <= toCm; heightCm += stepCm) {
+    rows.push({
+      heightCm,
+      minKg: weightKgForBmi(heightCm, HEALTHY_BMI_MIN),
+      maxKg: weightKgForBmi(heightCm, HEALTHY_BMI_MAX),
+    });
+  }
+  return rows;
+}
+
 export const HEIGHT_CM_MIN = 50;
 export const HEIGHT_CM_MAX = 250;
 export const WEIGHT_KG_MIN = 10;

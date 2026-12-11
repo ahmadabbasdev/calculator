@@ -10,9 +10,14 @@ import {
  * Renders nothing when the pilot is off or no states are published.
  */
 export function StateTaxDirectoryLinks() {
+  // Illinois is a GSC priority page — list it first, then A–Z for the rest.
   const states = getPublishedTaxableStates()
     .slice()
-    .sort((a, b) => a.name.localeCompare(b.name));
+    .sort((a, b) => {
+      if (a.code === "IL") return -1;
+      if (b.code === "IL") return 1;
+      return a.name.localeCompare(b.name);
+    });
   if (states.length === 0) return null;
 
   return (

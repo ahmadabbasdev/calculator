@@ -6,7 +6,7 @@ import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { LastReviewed } from "@/components/layout/LastReviewed";
-import { findCalculatorByHref } from "@/lib/calculators";
+import { findCalculatorByHref, pageUpdatedAt } from "@/lib/calculators";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 import {
   applyBuyMore,
@@ -166,7 +166,7 @@ const breadcrumbJsonLd = {
 };
 
 export default function AveragePriceCalculatorPage() {
-  const lastUpdated = new Date().toISOString().slice(0, 10);
+  const lastUpdated = pageUpdatedAt(PAGE_PATH);
   const buyMoreOk =
     SAMPLE_BUY_MORE && !("ok" in SAMPLE_BUY_MORE) ? SAMPLE_BUY_MORE : null;
 

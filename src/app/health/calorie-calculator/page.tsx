@@ -6,7 +6,7 @@ import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { LastReviewed } from "@/components/layout/LastReviewed";
-import { findCalculatorByHref } from "@/lib/calculators";
+import { findCalculatorByHref, pageUpdatedAt } from "@/lib/calculators";
 import { ACTIVITY_LEVELS, SAFETY_FLOORS } from "@/lib/utils/calories";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 
@@ -138,7 +138,7 @@ const breadcrumbJsonLd = {
 };
 
 export default function CalorieCalculatorPage() {
-  const lastUpdated = new Date().toISOString().slice(0, 10);
+  const lastUpdated = pageUpdatedAt(PAGE_PATH);
 
   return (
     <>
@@ -184,7 +184,15 @@ export default function CalorieCalculatorPage() {
             Estimate how many calories you may need each day to maintain your
             current weight. See basal metabolic rate (BMR), total daily energy
             expenditure (TDEE), and maintenance calories using metric or
-            imperial units.
+            imperial units. To see where your weight falls for your height, check
+            your{" "}
+            <Link
+              href="/health/bmi-calculator"
+              className="font-medium text-foreground underline underline-offset-2"
+            >
+              BMI with the BMI Calculator
+            </Link>
+            .
           </p>
         </header>
 

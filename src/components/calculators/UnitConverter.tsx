@@ -7,7 +7,7 @@ import {
   useState,
   type KeyboardEvent,
 } from "react";
-import { ArrowLeftRight, Ruler } from "lucide-react";
+import { ArrowLeftRight, Check, Copy, Ruler } from "lucide-react";
 import {
   UNIT_CATEGORIES,
   convertUnits,
@@ -43,6 +43,7 @@ export function UnitConverter() {
   const fromId = useId();
   const toId = useId();
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const [copied, setCopied] = useState(false);
 
   const category = getCategory(categoryId);
   const result = convertUnits({
@@ -51,6 +52,21 @@ export function UnitConverter() {
     toUnitId,
     rawValue,
   });
+
+  async function handleCopyResult() {
+    if (!result.ok) return;
+    const text = [
+      `${rawValue.trim() || "0"} ${result.fromUnit.label} = ${result.display} ${result.toUnit.name}`,
+      `Formula: ${result.formula}`,
+    ].join("\n");
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2000);
+    } catch {
+      setCopied(false);
+    }
+  }
 
   const selectCategory = useCallback((next: UnitCategoryId) => {
     setCategoryId(next);
@@ -247,7 +263,23 @@ export function UnitConverter() {
             >
               Converted value
             </span>
-            <span className="text-[12px] text-zinc-600">{category.label}</span>
+            <div className="flex items-center gap-2">
+              <span className="text-[12px] text-zinc-600">{category.label}</span>
+              {result.ok ? (
+                <button
+                  type="button"
+                  onClick={handleCopyResult}
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-border/80 bg-background px-2.5 py-1.5 text-[12px] font-semibold text-foreground transition hover:border-zinc-400"
+                >
+                  {copied ? (
+                    <Check className="size-3.5" aria-hidden="true" />
+                  ) : (
+                    <Copy className="size-3.5" aria-hidden="true" />
+                  )}
+                  {copied ? "Copied" : "Copy result"}
+                </button>
+              ) : null}
+            </div>
           </div>
 
           {result.ok ? (
