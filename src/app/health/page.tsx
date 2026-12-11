@@ -8,11 +8,17 @@ import { Header } from "@/components/layout/Header";
 import {
   CALCULATOR_CATEGORIES,
   getCategoryTheme,
+  isCalculatorLive,
 } from "@/lib/calculators";
+import { sortCalculatorsPriorityFirst } from "@/lib/priority-calculators";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 
 const category = CALCULATOR_CATEGORIES.find((item) => item.id === "health")!;
 const theme = getCategoryTheme("health");
+const healthTools = sortCalculatorsPriorityFirst(
+  category.calculators.filter(isCalculatorLive),
+  "health",
+);
 
 const PAGE_TITLE = "Health & Fitness Calculators — CalcDaily";
 const PAGE_DESCRIPTION =
@@ -97,7 +103,7 @@ export default function HealthCategoryPage() {
             Available health and fitness calculators
           </h2>
           <div className="grid auto-rows-fr grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {category.calculators.map((calculator) => (
+            {healthTools.map((calculator) => (
               <CalculatorCard
                 key={calculator.id}
                 calculator={calculator}
