@@ -5,8 +5,10 @@ import { AgeCalculator } from "@/components/calculators/AgeCalculator";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
+import { EmbedCalculatorBox } from "@/components/seo/EmbedCalculatorBox";
 import { LastReviewed } from "@/components/layout/LastReviewed";
-import { findCalculatorByHref } from "@/lib/calculators";
+import { calculateAge } from "@/lib/age";
+import { findCalculatorByHref, pageUpdatedAt } from "@/lib/calculators";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 
 const PAGE_PATH = "/date-time/age-calculator";
@@ -126,7 +128,31 @@ const breadcrumbJsonLd = {
   ],
 };
 
+const WORKED_EXAMPLES = [
+  {
+    title: "School cut-off date",
+    detail: "Born 2018-09-01; age on the 2026-09-01 enrollment cut-off.",
+    birth: "2018-09-01",
+    ageAt: "2026-09-01",
+  },
+  {
+    title: "Retirement age",
+    detail: "Born 1965-06-15; age on the 2030-06-15 planned retirement date.",
+    birth: "1965-06-15",
+    ageAt: "2030-06-15",
+  },
+  {
+    title: "Milestone age",
+    detail: "Born 2000-01-01; age on 2025-01-01.",
+    birth: "2000-01-01",
+    ageAt: "2025-01-01",
+  },
+] as const;
+
+
 export default function AgeCalculatorPage() {
+  const lastUpdated = pageUpdatedAt(PAGE_PATH);
+
   return (
     <>
       <script
@@ -341,6 +367,49 @@ export default function AgeCalculatorPage() {
             </div>
           </section>
 
+          <section
+            aria-labelledby="worked-examples-heading"
+            className="no-print"
+          >
+            <div className="mb-6 max-w-3xl">
+              <h2
+                id="worked-examples-heading"
+                className="text-xl font-semibold tracking-tight text-foreground sm:text-2xl"
+              >
+                Age Calculation Examples
+              </h2>
+              <p className="mt-2 text-[15px] leading-relaxed text-muted">
+                Three quick worked examples using the same calendar rules as the
+                calculator above.
+              </p>
+            </div>
+            <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
+              {WORKED_EXAMPLES.map((example) => {
+                const calc = calculateAge(example.birth, example.ageAt);
+                return (
+                  <div
+                    key={example.title}
+                    className="rounded-xl border border-border/80 bg-panel px-5 py-4 shadow-card"
+                  >
+                    <h3 className="text-[15px] font-semibold text-foreground">
+                      {example.title}
+                    </h3>
+                    <p className="mt-1 text-sm text-muted">{example.detail}</p>
+                    {calc.ok ? (
+                      <p className="mt-3 text-[15px] font-medium text-foreground">
+                        {calc.result.summary}
+                        <span className="mt-1 block text-sm font-normal text-muted">
+                          {calc.result.totalDays.toLocaleString("en-US")} days
+                          in total
+                        </span>
+                      </p>
+                    ) : null}
+                  </div>
+                );
+              })}
+            </div>
+          </section>
+
           <section aria-labelledby="related-heading">
             <div className="mb-4 max-w-3xl">
               <h2
@@ -392,6 +461,16 @@ export default function AgeCalculatorPage() {
               </Link>
             </div>
           </section>
+
+          <p className="text-[12px] text-zinc-600">
+            Last updated:{" "}
+            <time dateTime={lastUpdated}>{lastUpdated}</time>
+          </p>
+
+          <EmbedCalculatorBox
+            path="/date-time/age-calculator"
+            name="Age Calculator"
+          />
         </article>
       </main>
       <Footer />
