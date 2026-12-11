@@ -27,6 +27,7 @@ import {
 } from "@/lib/priority-calculators";
 import { CONTACT_EMAIL } from "@/lib/site-owner";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
+import { SITE_SAME_AS } from "@/lib/social";
 
 // 60 characters — full requested wording was 67; "Online" dropped to fit.
 const PAGE_TITLE =
@@ -61,6 +62,7 @@ const webSiteJsonLd = {
   name: SITE_NAME,
   url: SITE_URL,
   description: PAGE_DESCRIPTION,
+  sameAs: [...SITE_SAME_AS],
 };
 
 const itemListJsonLd = {
