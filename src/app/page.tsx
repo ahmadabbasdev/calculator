@@ -17,11 +17,14 @@ import {
   getPublicCategories,
   LIVE_CALCULATORS,
   LIVE_CALCULATOR_COUNT,
-  POPULAR_CALCULATORS,
   categoryToolCountLabel,
   freeCalculatorsLabel,
   isCalculatorCatalogVisible,
 } from "@/lib/calculators";
+import {
+  PRIORITY_CALCULATORS,
+  sortCalculatorsPriorityFirst,
+} from "@/lib/priority-calculators";
 import { CONTACT_EMAIL } from "@/lib/site-owner";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 
@@ -205,20 +208,20 @@ export default function HomePage() {
               <span className="mr-1 text-xs font-semibold text-zinc-600">
                 Frequent:
               </span>
-              {POPULAR_CALCULATORS.map((tool) => (
+              {PRIORITY_CALCULATORS.map((tool) => (
                 <Link
                   key={tool.id}
                   href={tool.href}
                   className="rounded-md border border-stone-200 bg-white px-2.5 py-1 text-xs font-medium text-zinc-700 shadow-xs transition-colors hover:border-zinc-400 hover:text-zinc-950 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-900"
                 >
-                  {tool.name}
+                  {tool.label}
                 </Link>
               ))}
             </div>
           </header>
 
           <section
-            aria-labelledby="popular-strip-heading"
+            aria-labelledby="popular-calculators-heading"
             className="rounded-2xl border border-stone-200/90 bg-white p-4 shadow-card sm:p-5"
           >
             <div className="flex flex-col justify-between gap-3 border-b border-stone-100 pb-3 sm:flex-row sm:items-center">
@@ -226,12 +229,12 @@ export default function HomePage() {
                 <div className="size-2.5 rounded-full bg-zinc-900" />
                 <h2
                   className="text-sm font-bold tracking-tight text-zinc-900"
-                  id="popular-strip-heading"
+                  id="popular-calculators-heading"
                 >
-                  Popular right now
+                  Popular calculators
                 </h2>
                 <span className="text-xs font-normal text-stone-500">
-                  High-demand daily utilities
+                  Priority daily utilities
                 </span>
               </div>
               <p className="text-xs text-zinc-600">
@@ -239,38 +242,27 @@ export default function HomePage() {
                 stay on-device
               </p>
             </div>
-            <div className="grid grid-cols-2 gap-3 pt-3 md:grid-cols-4">
-              {POPULAR_CALCULATORS.map((tool) => {
-                const Icon = tool.icon;
-                return (
+            <ul className="grid grid-cols-1 gap-2 pt-3 sm:grid-cols-2 md:grid-cols-3">
+              {PRIORITY_CALCULATORS.map((tool) => (
+                <li key={tool.id}>
                   <Link
-                    key={tool.id}
                     href={tool.href}
-                    className="group flex items-start gap-3 rounded-xl border border-stone-200/90 bg-stone-50 p-3 transition-all hover:border-stone-300 hover:bg-stone-100/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-900"
+                    className="flex rounded-xl border border-stone-200/90 bg-stone-50 px-3 py-3 text-sm font-bold text-zinc-900 transition-all hover:border-stone-300 hover:bg-stone-100/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-900"
                   >
-                    <div className="flex size-8 shrink-0 items-center justify-center rounded-lg border border-stone-200 bg-white text-zinc-800 transition-transform group-hover:scale-105">
-                      <Icon className="size-4" aria-hidden="true" />
-                    </div>
-                    <div className="min-w-0">
-                      <div className="truncate text-xs font-bold text-zinc-900 group-hover:text-zinc-950">
-                        {tool.name}
-                      </div>
-                      <div className="truncate text-[11px] text-zinc-600">
-                        {tool.description}
-                      </div>
-                    </div>
+                    {tool.label}
                   </Link>
-                );
-              })}
-            </div>
+                </li>
+              ))}
+            </ul>
           </section>
 
           <HomeCategoryNav />
 
           {getPublicCategories().map((category) => {
             const Icon = category.icon;
-            const visible = category.calculators.filter(
-              isCalculatorCatalogVisible,
+            const visible = sortCalculatorsPriorityFirst(
+              category.calculators.filter(isCalculatorCatalogVisible),
+              category.id,
             );
             return (
               <section
