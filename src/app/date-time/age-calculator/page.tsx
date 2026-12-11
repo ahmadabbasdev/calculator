@@ -131,9 +131,9 @@ const breadcrumbJsonLd = {
 const WORKED_EXAMPLES = [
   {
     title: "School cut-off date",
-    detail: "Born 2018-09-01; age on the 2026-09-01 enrollment cut-off.",
+    detail: "Born 2018-09-01; age on the 2027-09-01 enrollment cut-off.",
     birth: "2018-09-01",
-    ageAt: "2026-09-01",
+    ageAt: "2027-09-01",
   },
   {
     title: "Retirement age",
@@ -143,9 +143,9 @@ const WORKED_EXAMPLES = [
   },
   {
     title: "Milestone age",
-    detail: "Born 2000-01-01; age on 2025-01-01.",
+    detail: "Born 2000-01-01; age on 2028-06-15.",
     birth: "2000-01-01",
-    ageAt: "2025-01-01",
+    ageAt: "2028-06-15",
   },
 ] as const;
 
@@ -395,10 +395,28 @@ export default function AgeCalculatorPage() {
                       {example.title}
                     </h3>
                     <p className="mt-1 text-sm text-muted">{example.detail}</p>
+                    <dl className="mt-3 space-y-1 text-sm text-zinc-700">
+                      <div className="flex flex-wrap gap-x-2">
+                        <dt className="font-medium text-zinc-600">
+                          Date of birth:
+                        </dt>
+                        <dd className="tabular-nums text-foreground">
+                          {example.birth}
+                        </dd>
+                      </div>
+                      <div className="flex flex-wrap gap-x-2">
+                        <dt className="font-medium text-zinc-600">Age at:</dt>
+                        <dd className="tabular-nums text-foreground">
+                          {example.ageAt}
+                        </dd>
+                      </div>
+                    </dl>
                     {calc.ok ? (
                       <p className="mt-3 text-[15px] font-medium text-foreground">
-                        {calc.result.summary}
+                        {calc.result.years} years, {calc.result.months} months,{" "}
+                        {calc.result.days} days
                         <span className="mt-1 block text-sm font-normal text-muted">
+                          {calc.result.summary} ·{" "}
                           {calc.result.totalDays.toLocaleString("en-US")} days
                           in total
                         </span>
