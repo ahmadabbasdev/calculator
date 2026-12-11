@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, ArrowRight, Landmark } from "lucide-react";
 import { CalculatorCard } from "@/components/home/CalculatorCard";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { Footer } from "@/components/layout/Footer";
@@ -11,7 +11,10 @@ import {
   getCategoryTheme,
   isCalculatorLive,
 } from "@/lib/calculators";
-import { sortCalculatorsPriorityFirst } from "@/lib/priority-calculators";
+import {
+  PRIORITY_CALCULATORS,
+  sortCalculatorsPriorityFirst,
+} from "@/lib/priority-calculators";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 
 const category = CALCULATOR_CATEGORIES.find((item) => item.id === "finance")!;
@@ -20,6 +23,9 @@ const financeTools = sortCalculatorsPriorityFirst(
   category.calculators.filter(isCalculatorLive),
   "finance",
 );
+const illinoisPriority = PRIORITY_CALCULATORS.find(
+  (item) => item.id === "illinois-state-income-tax",
+)!;
 
 const PAGE_TITLE = "Finance Calculators — CalcDaily";
 const PAGE_DESCRIPTION =
@@ -104,7 +110,36 @@ export default function FinanceCategoryPage() {
             Available finance calculators
           </h2>
           <div className="grid auto-rows-fr grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {financeTools.map((calculator) => (
+            {financeTools[0] ? (
+              <CalculatorCard
+                key={financeTools[0].id}
+                calculator={financeTools[0]}
+                theme={theme}
+              />
+            ) : null}
+            <Link
+              href={illinoisPriority.href}
+              className="card-transition group flex h-full flex-col rounded-xl border border-stone-200 bg-white p-5 shadow-card outline-none hover:border-zinc-400 hover:shadow-card-hover focus-visible:border-zinc-900 focus-visible:ring-2 focus-visible:ring-zinc-900/30"
+            >
+              <div className="mb-3 flex items-start justify-between gap-2">
+                <span className="flex size-10 items-center justify-center rounded-lg border border-stone-200 bg-stone-50 text-zinc-800">
+                  <Landmark className="size-5" aria-hidden="true" />
+                </span>
+              </div>
+              <span className="block text-[15px] font-semibold leading-snug text-zinc-900">
+                {illinoisPriority.label}
+              </span>
+              <span className="mt-1.5 line-clamp-2 block text-sm leading-relaxed text-zinc-600">
+                {illinoisPriority.description}
+              </span>
+              <span className="mt-auto block pt-4" aria-hidden="true">
+                <span className="inline-flex items-center gap-1.5 rounded-lg bg-[#18181B] px-3.5 py-1.5 text-xs font-semibold text-white shadow-[0_1px_2px_0_rgba(0,0,0,0.25),inset_0_1px_0_0_rgba(255,255,255,0.12)] transition-colors group-hover:bg-zinc-800">
+                  Open tool
+                  <ArrowRight className="size-3.5" />
+                </span>
+              </span>
+            </Link>
+            {financeTools.slice(1).map((calculator) => (
               <CalculatorCard
                 key={calculator.id}
                 calculator={calculator}
