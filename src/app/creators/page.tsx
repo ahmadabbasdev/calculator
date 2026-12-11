@@ -8,11 +8,17 @@ import { Header } from "@/components/layout/Header";
 import {
   CALCULATOR_CATEGORIES,
   getCategoryTheme,
+  isCalculatorLive,
 } from "@/lib/calculators";
+import { sortCalculatorsPriorityFirst } from "@/lib/priority-calculators";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 
 const category = CALCULATOR_CATEGORIES.find((item) => item.id === "creators")!;
 const theme = getCategoryTheme("creators");
+const creatorsTools = sortCalculatorsPriorityFirst(
+  category.calculators.filter(isCalculatorLive),
+  "creators",
+);
 
 const PAGE_TITLE = "Creators Calculators — CalcDaily";
 const PAGE_DESCRIPTION =
@@ -85,7 +91,7 @@ export default function CreatorsCategoryPage() {
             Available creators calculators
           </h2>
           <div className="grid auto-rows-fr grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {category.calculators.map((calculator) => (
+            {creatorsTools.map((calculator) => (
               <CalculatorCard
                 key={calculator.id}
                 calculator={calculator}
