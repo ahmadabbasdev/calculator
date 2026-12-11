@@ -6,7 +6,7 @@ import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { LastReviewed } from "@/components/layout/LastReviewed";
-import { findCalculatorByHref } from "@/lib/calculators";
+import { findCalculatorByHref, pageUpdatedAt } from "@/lib/calculators";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 
 const PAGE_PATH = "/date-time/days-between-dates";
@@ -120,6 +120,8 @@ const breadcrumbJsonLd = {
 };
 
 export default function DaysBetweenDatesPage() {
+  const lastUpdated = pageUpdatedAt(PAGE_PATH);
+
   return (
     <>
       <script
@@ -170,6 +172,13 @@ export default function DaysBetweenDatesPage() {
             >
               Business Days Calculator
             </a>
+            . To count years, months, and days since a birth date, use the{" "}
+            <Link
+              href="/date-time/age-calculator"
+              className="font-medium text-foreground underline underline-offset-2"
+            >
+              Age Calculator
+            </Link>
             .
           </p>
         </header>
@@ -359,6 +368,11 @@ export default function DaysBetweenDatesPage() {
               </Link>
             </div>
           </section>
+
+          <p className="text-[12px] text-zinc-600">
+            Last updated:{" "}
+            <time dateTime={lastUpdated}>{lastUpdated}</time>
+          </p>
         </article>
       </main>
       <Footer />
