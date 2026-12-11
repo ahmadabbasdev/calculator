@@ -247,9 +247,14 @@ export default function HomePage() {
                 <li key={tool.id}>
                   <Link
                     href={tool.href}
-                    className="flex rounded-xl border border-stone-200/90 bg-stone-50 px-3 py-3 text-sm font-bold text-zinc-900 transition-all hover:border-stone-300 hover:bg-stone-100/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-900"
+                    className="flex flex-col gap-0.5 rounded-xl border border-stone-200/90 bg-stone-50 px-3 py-3 transition-all hover:border-stone-300 hover:bg-stone-100/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-900"
                   >
-                    {tool.label}
+                    <span className="text-sm font-bold text-zinc-900">
+                      {tool.label}
+                    </span>
+                    <span className="text-[12px] font-normal leading-snug text-zinc-600">
+                      {tool.description}
+                    </span>
                   </Link>
                 </li>
               ))}

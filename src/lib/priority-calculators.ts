@@ -8,6 +8,8 @@ export type PriorityCalculatorLink = {
   id: string;
   /** Exact homepage / popular link text */
   label: string;
+  /** One-line plain-text description under the name */
+  description: string;
   href: string;
   /** Category hub id used to pin this tool first on that category page */
   categoryId: string;
@@ -17,36 +19,42 @@ export const PRIORITY_CALCULATORS: readonly PriorityCalculatorLink[] = [
   {
     id: "unit-converter",
     label: "Unit Converter",
+    description: "Length, weight, volume and temperature",
     href: "/math/unit-converter",
     categoryId: "math",
   },
   {
     id: "loan-calculator",
     label: "Loan Calculator",
+    description: "Monthly payment and amortisation schedule",
     href: "/finance/loan-calculator",
     categoryId: "finance",
   },
   {
     id: "age-calculator",
     label: "Age Calculator",
+    description: "Exact age from date of birth",
     href: "/date-time/age-calculator",
     categoryId: "date-time",
   },
   {
     id: "bmi-calculator",
     label: "BMI Calculator",
+    description: "Body mass index and healthy weight range",
     href: "/health/bmi-calculator",
     categoryId: "health",
   },
   {
     id: "illinois-state-income-tax",
     label: "Illinois State Income Tax Calculator",
+    description: "2026 flat 4.95% state tax estimate",
     href: "/finance/state-income-tax-calculator/illinois",
     categoryId: "finance",
   },
   {
     id: "youtube-watch-time",
     label: "YouTube Watch Time Calculator",
+    description: "Views needed for a watch-hours target",
     href: "/creators/youtube-watch-time-calculator",
     categoryId: "creators",
   },
