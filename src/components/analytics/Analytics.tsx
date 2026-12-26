@@ -7,7 +7,10 @@ import {
   isCanonicalHostname,
   isNoAnalyticsPath,
 } from "@/lib/analytics-config";
-import { updateGtagAnalyticsConsent } from "@/lib/gtag-consent";
+import {
+  initGtagIfNeeded,
+  updateGtagAnalyticsConsent,
+} from "@/lib/gtag-consent";
 
 const GA_ID = process.env.NEXT_PUBLIC_GA_ID;
 
@@ -42,7 +45,9 @@ function sendPageView(pathname: string) {
 export function Analytics() {
   const pathname = usePathname();
   const pathnameRef = useRef(pathname);
-  pathnameRef.current = pathname;
+  useEffect(() => {
+    pathnameRef.current = pathname;
+  }, [pathname]);
 
   const pathBlocked = isNoAnalyticsPath(pathname);
 
@@ -81,42 +86,13 @@ export function Analytics() {
       return;
     }
 
+    // First page was a no-analytics path: the bootstrap skipped GA, start it now.
+    initGtagIfNeeded();
     setGaDisabled(false);
+    // The bootstrap's gtag stub queues this until gtag.js loads, so one call per
+    // route covers the first page view too (no second "ready" hit).
     sendPageView(pathname);
   }, [pathname, pathBlocked]);
-
-  // Initial hit once gtag.js finishes (bootstrap loads it in layout).
-  useEffect(() => {
-    if (!GA_ID || typeof window === "undefined") return;
-
-    const onReady = () => {
-      const status = getConsent();
-      if (status === "granted") updateGtagAnalyticsConsent("granted");
-      else if (status === "denied") updateGtagAnalyticsConsent("denied");
-      if (!isNoAnalyticsPath(pathnameRef.current) && isCanonicalHostname()) {
-        setGaDisabled(false);
-        sendPageView(pathnameRef.current);
-      }
-    };
-
-    if (typeof window.gtag === "function") {
-      onReady();
-      return;
-    }
-
-    const timer = window.setInterval(() => {
-      if (typeof window.gtag === "function") {
-        window.clearInterval(timer);
-        onReady();
-      }
-    }, 50);
-
-    const stop = window.setTimeout(() => window.clearInterval(timer), 8000);
-    return () => {
-      window.clearInterval(timer);
-      window.clearTimeout(stop);
-    };
-  }, []);
 
   return null;
 }
