@@ -4,6 +4,7 @@ import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { CookieSettingsButton } from "@/components/consent/CookieSettingsButton";
+import { PRIVACY_UPDATED } from "@/lib/legal-dates";
 import { CONTACT_EMAIL } from "@/lib/site-owner";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 
@@ -12,8 +13,8 @@ const CANONICAL_URL = `${SITE_URL}${PAGE_PATH}`;
 const GA_ID = process.env.NEXT_PUBLIC_GA_ID ?? "";
 const GA_CONTAINER = GA_ID.startsWith("G-") ? GA_ID.slice(2) : GA_ID;
 
-/** Static policy date. Change this only when the policy text changes. */
-const LAST_UPDATED = "November 6, 2026";
+/** Static policy date (src/lib/legal-dates.ts). Change it only when the policy text changes. */
+const LAST_UPDATED = PRIVACY_UPDATED.label;
 
 const PAGE_TITLE = "Privacy Policy — CalcDaily";
 const PAGE_DESCRIPTION =
@@ -113,9 +114,12 @@ export default function PrivacyPage() {
           <section>
             <h2 className="text-lg font-semibold text-zinc-950">3. Analytics</h2>
             <p className="mt-2">
-              We use Google Analytics only if you accept analytics cookies. It
-              helps us understand which pages are viewed, approximate location,
-              device and browser type, and how people arrive at the site.
+              We use Google Analytics to understand which pages are viewed,
+              approximate location, device and browser type, and how people
+              arrive at the site. Analytics cookies are set only after you
+              accept them. Before you choose, or if you reject, Google receives
+              only anonymous, cookieless measurement pings (for example, that a
+              page was viewed) and no cookies are stored on your device.
               Calculator inputs are not included. Analytics is not loaded on the{" "}
               <Link
                 href="/health/pregnancy-due-date-calculator"
