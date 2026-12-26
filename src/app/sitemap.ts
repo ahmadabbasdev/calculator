@@ -5,6 +5,7 @@ import {
   isCalculatorLive,
 } from "@/lib/calculators";
 import { getVerifiedStateSitemapEntries } from "@/lib/state-tax/load";
+import { PRIVACY_UPDATED } from "@/lib/legal-dates";
 import { SITE_URL } from "@/lib/site";
 
 /**
@@ -85,9 +86,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/disclaimer",
   ].map((path) => ({
     url: sitemapUrl(path),
-    // Directory tracks the newest tool. Legal pages change rarely; leave
-    // lastmod unset so a deploy does not look like a content edit.
-    lastModified: path === "/calculators" ? siteLastModified : undefined,
+    // Directory tracks the newest tool. Legal pages change rarely: only a
+    // fixed, hand-set date (legal-dates.ts) is used, never the build date.
+    lastModified:
+      path === "/calculators"
+        ? siteLastModified
+        : path === "/privacy"
+          ? parseDay(PRIVACY_UPDATED.iso)
+          : undefined,
     changeFrequency: "monthly" as const,
     priority: path === "/calculators" ? 0.85 : path === "/about" || path === "/contact" ? 0.4 : 0.2,
   }));
