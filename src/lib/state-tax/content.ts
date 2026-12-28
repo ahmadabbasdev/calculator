@@ -3,6 +3,7 @@ import {
   formatRatePercent,
   topMarginalRate,
 } from "@/lib/state-tax/format";
+import { buildIllinoisCopy, isIllinois } from "@/lib/state-tax/illinois-copy";
 import type { StateTaxData } from "@/lib/state-tax/schema";
 import { computeWorkedExamples } from "@/lib/utils/state-tax";
 import { fromCents } from "@/lib/utils/money";
@@ -44,6 +45,7 @@ export function buildStateFaqs(state: StateTaxData): {
   question: string;
   answer: string;
 }[] {
+  if (isIllinois(state)) return buildIllinoisCopy(state).faqs;
   const top = formatRatePercent(topMarginalRate(state));
   const singleDeduction = state.standardDeduction.single.toLocaleString("en-US");
   const structurePhrase =
