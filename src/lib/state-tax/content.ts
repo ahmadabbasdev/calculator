@@ -146,6 +146,15 @@ export function buildStateEditorial(state: StateTaxData): {
   notEnough: string[];
   structureBlurb: string;
 } {
+  if (isIllinois(state)) {
+    const copy = buildIllinoisCopy(state);
+    return {
+      scenarios: copy.scenarios,
+      mistakes: copy.mistakes,
+      notEnough: copy.notEnough,
+      structureBlurb: copy.structureBlurb,
+    };
+  }
   const examples = computeWorkedExamples(state);
   const mid = examples[1];
   const high = examples[2];
