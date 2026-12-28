@@ -542,7 +542,79 @@ export default async function StateIncomeTaxStatePage({ params }: PageProps) {
             </section>
           ) : null}
 
-          {state.facts.length > 0 ? (
+          {ilCopy ? (
+            <section
+              aria-labelledby="il-comparison-heading"
+              data-section="il-comparison"
+              className="max-w-3xl"
+            >
+              <h2
+                id="il-comparison-heading"
+                className="text-xl font-semibold tracking-tight text-foreground sm:text-2xl"
+              >
+                {ilCopy.comparisonHeading}
+              </h2>
+              <p className="mt-2 text-[15px] leading-relaxed text-muted">
+                {ilCopy.comparisonIntro}
+              </p>
+              <div className="mt-4 overflow-x-auto rounded-xl border border-border/80">
+                <table className="min-w-[32rem] w-full border-collapse text-left text-[14px]">
+                  <caption className="sr-only">
+                    Estimated Illinois state income tax by gross income and
+                    filing status
+                  </caption>
+                  <thead>
+                    <tr className="border-b border-border bg-stone-50 text-[12px] font-semibold text-zinc-700">
+                      <th scope="col" className="px-4 py-3">
+                        Gross income
+                      </th>
+                      <th scope="col" className="px-4 py-3">
+                        Filing status
+                      </th>
+                      <th scope="col" className="px-4 py-3">
+                        Estimated IL tax
+                      </th>
+                      <th scope="col" className="px-4 py-3">
+                        Effective rate
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {comparisonRows.map((row) =>
+                      row.result.ok ? (
+                        <tr
+                          key={`${row.filingStatus}-${row.gross}`}
+                          className="border-b border-border/70 last:border-0"
+                        >
+                          <td className="px-4 py-3 font-medium text-foreground tabular-nums">
+                            {formatMoney(row.gross, "USD", {
+                              maximumFractionDigits: 0,
+                            })}
+                          </td>
+                          <td className="px-4 py-3 text-zinc-700">
+                            {FILING_STATUSES.find(
+                              (status) => status.id === row.filingStatus,
+                            )?.label ?? row.filingStatus}
+                          </td>
+                          <td className="px-4 py-3 text-zinc-700 tabular-nums">
+                            {formatMoney(fromCents(row.result.taxCents), "USD")}
+                          </td>
+                          <td className="px-4 py-3 text-zinc-700 tabular-nums">
+                            {formatRatePercent(row.result.effectiveRate)}
+                          </td>
+                        </tr>
+                      ) : null,
+                    )}
+                  </tbody>
+                </table>
+              </div>
+              <p className="mt-3 text-[13px] leading-relaxed text-zinc-600">
+                {ilCopy.comparisonFootnote}
+              </p>
+            </section>
+          ) : null}
+
+          {!ilCopy && state.facts.length > 0 ? (
             <section aria-labelledby="facts-heading">
               <h2
                 id="facts-heading"
@@ -667,84 +739,6 @@ export default async function StateIncomeTaxStatePage({ params }: PageProps) {
                 <time dateTime={state.updatedAt ?? state.lastVerified}>
                   {state.updatedAt ?? state.lastVerified}
                 </time>
-              </p>
-            </section>
-          ) : null}
-
-          {state.code === "IL" ? (
-            <section
-              aria-labelledby="il-comparison-heading"
-              data-section="il-comparison"
-              className="max-w-3xl"
-            >
-              <h2
-                id="il-comparison-heading"
-                className="text-xl font-semibold tracking-tight text-foreground sm:text-2xl"
-              >
-                Illinois income tax by filing status
-              </h2>
-              <p className="mt-2 text-[15px] leading-relaxed text-muted">
-                Estimated {state.name} state income tax for single and married
-                filing jointly at three gross income levels, with no pre-tax
-                deductions.
-              </p>
-              <div className="mt-4 overflow-x-auto rounded-xl border border-border/80">
-                <table className="min-w-[32rem] w-full border-collapse text-left text-[14px]">
-                  <caption className="sr-only">
-                    Estimated Illinois state income tax by gross income and
-                    filing status
-                  </caption>
-                  <thead>
-                    <tr className="border-b border-border bg-stone-50 text-[12px] font-semibold text-zinc-700">
-                      <th scope="col" className="px-4 py-3">
-                        Gross income
-                      </th>
-                      <th scope="col" className="px-4 py-3">
-                        Filing status
-                      </th>
-                      <th scope="col" className="px-4 py-3">
-                        Estimated IL tax
-                      </th>
-                      <th scope="col" className="px-4 py-3">
-                        Effective rate
-                      </th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {comparisonRows.map((row) =>
-                      row.result.ok ? (
-                        <tr
-                          key={`${row.filingStatus}-${row.gross}`}
-                          className="border-b border-border/70 last:border-0"
-                        >
-                          <td className="px-4 py-3 font-medium text-foreground tabular-nums">
-                            {formatMoney(row.gross, "USD", {
-                              maximumFractionDigits: 0,
-                            })}
-                          </td>
-                          <td className="px-4 py-3 text-zinc-700">
-                            {FILING_STATUSES.find(
-                              (status) => status.id === row.filingStatus,
-                            )?.label ?? row.filingStatus}
-                          </td>
-                          <td className="px-4 py-3 text-zinc-700 tabular-nums">
-                            {formatMoney(fromCents(row.result.taxCents), "USD")}
-                          </td>
-                          <td className="px-4 py-3 text-zinc-700 tabular-nums">
-                            {formatRatePercent(row.result.effectiveRate)}
-                          </td>
-                        </tr>
-                      ) : null,
-                    )}
-                  </tbody>
-                </table>
-              </div>
-              <p className="mt-3 text-[13px] leading-relaxed text-zinc-600">
-                State tax only, tax year {state.taxYear}. Estimates for general
-                information only — not tax advice. Federal tax, FICA, local
-                taxes, credits and withholding are not included. Check official
-                figures with the Illinois Department of Revenue or a tax
-                professional.
               </p>
             </section>
           ) : null}
