@@ -1,3 +1,4 @@
+import { buildIllinoisCopy, isIllinois } from "@/lib/state-tax/illinois-copy";
 import type { StateTaxData } from "@/lib/state-tax/schema";
 
 /** Public URL slug from the state name (e.g. Illinois → illinois). */
@@ -46,6 +47,7 @@ export function formatRatePercent(rate: number): string {
 }
 
 export function buildStateMetaDescription(state: StateTaxData): string {
+  if (isIllinois(state)) return buildIllinoisCopy(state).metaDescription;
   const structureLabel =
     state.structure === "flat"
       ? "flat"
