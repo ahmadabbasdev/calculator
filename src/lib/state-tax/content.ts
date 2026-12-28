@@ -38,6 +38,11 @@ export function buildStatePageSections(state: StateTaxData): StatePageSectionId[
   if (state.localTaxNote) {
     sections.splice(5, 0, "local-tax");
   }
+  if (isIllinois(state)) {
+    // Illinois shows one combined single + joint table instead of the
+    // single-filer reference table, which repeated the same three numbers.
+    return sections.filter((id) => id !== "examples");
+  }
   return sections;
 }
 
