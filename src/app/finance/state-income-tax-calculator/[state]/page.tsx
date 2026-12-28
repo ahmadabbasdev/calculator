@@ -13,6 +13,7 @@ import {
   buildStatePageSections,
   formatExampleSummary,
 } from "@/lib/state-tax/content";
+import { buildIllinoisCopy, isIllinois } from "@/lib/state-tax/illinois-copy";
 import {
   assertStateTaxBuildGates,
   assertUniqueStateMetaDescriptions,
@@ -92,6 +93,9 @@ export default async function StateIncomeTaxStatePage({ params }: PageProps) {
   const faqs = buildStateFaqs(state);
   const examples = formatExampleSummary(state);
   const editorial = buildStateEditorial(state);
+  // Illinois-only layout: flat rate, no standard deduction. Null for every
+  // other state, so their pages render exactly as before.
+  const ilCopy = isIllinois(state) ? buildIllinoisCopy(state) : null;
   const published = getPublishedTaxableStates();
   const peers = published
     .filter((item) => item.code !== state.code)
@@ -201,12 +205,18 @@ export default async function StateIncomeTaxStatePage({ params }: PageProps) {
           <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
             {state.name} State Income Tax Calculator
           </h1>
-          <p className="mt-2 text-base leading-relaxed text-muted sm:text-lg">
-            Estimate {state.name} ({state.code}) state income tax using verified{" "}
-            {state.structure} rates for tax year {state.taxYear}. State tax only
-            — federal tax, FICA, local taxes, credits and withholding are not
-            included.
-          </p>
+          {ilCopy ? (
+            <p className="mt-2 text-base leading-relaxed text-muted sm:text-lg">
+              {ilCopy.intro}
+            </p>
+          ) : (
+            <p className="mt-2 text-base leading-relaxed text-muted sm:text-lg">
+              Estimate {state.name} ({state.code}) state income tax using verified{" "}
+              {state.structure} rates for tax year {state.taxYear}. State tax only
+              — federal tax, FICA, local taxes, credits and withholding are not
+              included.
+            </p>
+          )}
         </header>
 
         <LastReviewed reviewedAt={state.lastVerified} />
