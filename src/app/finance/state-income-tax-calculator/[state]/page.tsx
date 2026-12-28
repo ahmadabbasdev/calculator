@@ -248,7 +248,28 @@ export default async function StateIncomeTaxStatePage({ params }: PageProps) {
         ) : null}
 
         <article className="mt-20 space-y-16">
-          {sections.includes("brackets") ? (
+          {ilCopy && sections.includes("brackets") ? (
+            <section
+              aria-labelledby="brackets-heading"
+              data-section="brackets"
+              className="max-w-3xl"
+            >
+              <h2
+                id="brackets-heading"
+                className="text-xl font-semibold tracking-tight text-foreground sm:text-2xl"
+              >
+                {ilCopy.rateHeading}
+              </h2>
+              {ilCopy.rateSummary.map((line) => (
+                <p
+                  key={line}
+                  className="mt-3 text-[15px] leading-relaxed text-muted"
+                >
+                  {line}
+                </p>
+              ))}
+            </section>
+          ) : sections.includes("brackets") ? (
             <section
               aria-labelledby="brackets-heading"
               data-section="brackets"
