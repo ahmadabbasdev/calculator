@@ -1,0 +1,165 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`non-Illinois state page content is unchanged > north-carolina keeps its title, meta, sections, FAQs and editorial 1`] = `
+{
+  "editorial": {
+    "mistakes": [
+      "Charging 3.99% on full gross wages in North Carolina without removing the 12,750 single standard deduction.",
+      "Reading $2,683.28 (the $80k example) as take-home pay — federal tax and FICA are not subtracted here.",
+      "Mixing tax year 2026 figures with an older booklet; this page was last checked 2026-11-04 using NC Department of Revenue staff presentation: 2025 Individual Income Tax Update (hosted by the NC Association of CPAs).",
+    ],
+    "notEnough": [
+      "Filing as a part-year North Carolina resident or splitting income with another state.",
+      "Claiming credits or itemizing beyond the 12,750 / 25,500 deductions listed for North Carolina.",
+      "Building a paycheck from withholding tables — this page estimates annual state tax, not per-period withholding.",
+      "Relying on the tool instead of NC Department of Revenue staff presentation: 2025 Individual Income Tax Update (hosted by the NC Association of CPAs) when numbers disagree.",
+      "Context from this page’s notes: North Carolina's individual income tax rate for 2026 is a flat 3.99%. Revenue triggers in state law may reduce it in later years.",
+    ],
+    "scenarios": [
+      {
+        "body": "For a single filer in North Carolina with 80,000 gross and no pre-tax deductions, subtract the 12,750 standard deduction (this schedule uses no personal exemption beyond what is shown). The remaining taxable income is taxed at the flat 3.99% rate for 2026. Estimated state tax: $2,683.28. Federal income tax and FICA are separate.",
+        "title": "North Carolina example: $80,000 wages, single, 3.99% flat rate",
+      },
+      {
+        "body": "Raise gross to 150,000 with the same single status. Because North Carolina is flat at 3.99%, state tax scales with taxable income after the 12,750 deduction. Estimated state tax: $5,476.28. Married filing jointly on this page uses a 25,500 standard deduction instead.",
+        "title": "North Carolina example: $150,000 wages, same flat 3.99%",
+      },
+    ],
+    "structureBlurb": "North Carolina uses a flat 3.99% state income tax for tax year 2026. After subtracting the single-filer standard deduction of 12,750, every dollar of remaining taxable income is taxed at 3.99%.",
+  },
+  "examples": [
+    {
+      "effective": "2.72%",
+      "gross": 40000,
+      "tax": "1,087.28",
+    },
+    {
+      "effective": "3.35%",
+      "gross": 80000,
+      "tax": "2,683.28",
+    },
+    {
+      "effective": "3.65%",
+      "gross": 150000,
+      "tax": "5,476.28",
+    },
+  ],
+  "faqs": [
+    {
+      "answer": "North Carolina uses a flat state income tax rate of 3.99% for tax year 2026. This calculator estimates state income tax only after the single-filer standard deduction of 12,750 (and other statuses as listed). North Carolina’s schedule on this page does not add a separate personal exemption beyond the standard deduction shown. Federal tax, FICA, credits and local taxes are not included.",
+      "question": "How does North Carolina state income tax work in 2026?",
+    },
+    {
+      "answer": "For tax year 2026, the verified single-filer standard deduction in this dataset is 12,750. Married filing jointly is 25,500; head of household is 19,125. Confirm with NC Department of Revenue staff presentation: 2025 Individual Income Tax Update (hosted by the NC Association of CPAs).",
+      "question": "What is the North Carolina standard deduction for a single filer?",
+    },
+    {
+      "answer": "North Carolina does not levy a local income tax on wages. This calculator estimates state tax only. Enter only amounts relevant to North Carolina state income tax here.",
+      "question": "Does this North Carolina calculator include local income tax?",
+    },
+    {
+      "answer": "North Carolina's individual income tax rate for 2026 is a flat 3.99%. Revenue triggers in state law may reduce North Carolina's individual income tax rate in later years. Part-year residency, credits, and itemized deductions beyond the listed standard deduction are outside this model.",
+      "question": "What should I know before trusting the North Carolina estimate?",
+    },
+    {
+      "answer": "Figures were last verified on 2026-11-04 against listed official sources, including NC Department of Revenue staff presentation: 2025 Individual Income Tax Update (hosted by the NC Association of CPAs). North Carolina's individual income tax rate for 2026 is a flat 3.99%. Revenue triggers in state law may reduce it in later years. Estimates are general information only — not tax advice.",
+      "question": "Where do the North Carolina figures on this page come from?",
+    },
+  ],
+  "meta": "Estimate North Carolina (NC) state income tax for tax year 2026: flat rates (top 3.99%), single standard deduction 12,750. State tax only — not federal advice.",
+  "sections": [
+    "calculator",
+    "brackets",
+    "deductions",
+    "examples",
+    "notes",
+    "local-tax",
+    "sources",
+    "verified",
+  ],
+  "title": "North Carolina State Income Tax Calculator (Flat, top 3.99%)",
+  "updatedAt": "2026-11-04",
+}
+`;
+
+exports[`non-Illinois state page content is unchanged > virginia keeps its title, meta, sections, FAQs and editorial 1`] = `
+{
+  "editorial": {
+    "mistakes": [
+      "Applying Virginia’s top rate 5.75% to all taxable income instead of walking each bracket.",
+      "Skipping the 8,750 single deduction or 930 exemption before the bracket stack.",
+      "Ignoring the local-tax note on this Virginia page while still expecting local wage tax in the total (this tool does not add local tax).",
+    ],
+    "notEnough": [
+      "Filing as a part-year Virginia resident or splitting income with another state.",
+      "Claiming credits or itemizing beyond the 8,750 / 17,500 deductions listed for Virginia.",
+      "Building a paycheck from withholding tables — this page estimates annual state tax, not per-period withholding.",
+      "Relying on the tool instead of Virginia Tax: withholding tables and formula for wages paid after July 1, 2025 when numbers disagree.",
+      "Context from this page’s notes: Virginia's rates are 2% on the first $3,000 of taxable income, 3% up to $5,000, 5% up to $17,000, and 5.75% above $17,000.",
+    ],
+    "scenarios": [
+      {
+        "body": "Enter 80,000 gross as Single with no pre-tax deductions. After the 8,750 standard deduction and 930 exemption, taxable income fills Virginia’s brackets in order up toward the 5.75% top rate. Estimated state tax: $3,785.90.",
+        "title": "Virginia example: $80,000, progressive brackets to 5.75%",
+      },
+      {
+        "body": "At 150,000 gross, more income sits in upper Virginia brackets (top 5.75%). Estimated state tax: $7,810.90. Do not apply 5.75% to every dollar — only the slice that falls in that bracket.",
+        "title": "Virginia example: $150,000 reaches higher brackets",
+      },
+    ],
+    "structureBlurb": "Virginia uses progressive brackets for tax year 2026, with a top marginal rate of 5.75%. Taxable income is filled bracket by bracket after the single-filer standard deduction of 8,750 and personal exemption of 930.",
+  },
+  "examples": [
+    {
+      "effective": "3.71%",
+      "gross": 40000,
+      "tax": "1,485.90",
+    },
+    {
+      "effective": "4.73%",
+      "gross": 80000,
+      "tax": "3,785.90",
+    },
+    {
+      "effective": "5.21%",
+      "gross": 150000,
+      "tax": "7,810.90",
+    },
+  ],
+  "faqs": [
+    {
+      "answer": "Virginia uses progressive state income tax brackets for tax year 2026, with a top marginal rate of 5.75%. This calculator estimates state income tax only after the single-filer standard deduction of 8,750 (and other statuses as listed). A personal exemption of 930 for a single filer is applied in the estimate when the schedule includes one. Federal tax, FICA, credits and local taxes are not included.",
+      "question": "How does Virginia state income tax work in 2026?",
+    },
+    {
+      "answer": "For tax year 2026, the verified single-filer standard deduction in this dataset is 8,750. Married filing jointly is 17,500; head of household is 8,750. Confirm with Virginia Tax: withholding tables and formula for wages paid after July 1, 2025.",
+      "question": "What is the Virginia standard deduction for a single filer?",
+    },
+    {
+      "answer": "Virginia counties and cities do not levy a local income tax on wages. This calculator estimates Virginia state income tax only. Enter only amounts relevant to Virginia state income tax here.",
+      "question": "Does this Virginia calculator include local income tax?",
+    },
+    {
+      "answer": "Virginia's rates are 2% on the first $3,000 of taxable income, 3% up to $5,000, 5% up to $17,000, and 5.75% above $17,000. The standard deduction is $8,750 for single filers and $17,500 for married couples filing jointly for taxable year 2025 and after. Part-year residency, credits, and itemized deductions beyond the listed standard deduction are outside this model.",
+      "question": "What should I know before trusting the Virginia estimate?",
+    },
+    {
+      "answer": "Figures were last verified on 2026-11-04 against listed official sources, including Virginia Tax: withholding tables and formula for wages paid after July 1, 2025. Virginia's rates are 2% on the first $3,000 of taxable income, 3% up to $5,000, 5% up to $17,000, and 5.75% above $17,000. Estimates are general information only — not tax advice.",
+      "question": "Where do the Virginia figures on this page come from?",
+    },
+  ],
+  "meta": "Estimate Virginia (VA) state income tax for tax year 2026: progressive rates (top 5.75%), single standard deduction 8,750. State tax only — not federal advice.",
+  "sections": [
+    "calculator",
+    "brackets",
+    "deductions",
+    "examples",
+    "notes",
+    "local-tax",
+    "sources",
+    "verified",
+  ],
+  "title": "VA Income Tax Calculator - Progressive 5.75%",
+  "updatedAt": "2026-11-04",
+}
+`;
