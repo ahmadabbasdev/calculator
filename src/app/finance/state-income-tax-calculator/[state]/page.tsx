@@ -332,7 +332,53 @@ export default async function StateIncomeTaxStatePage({ params }: PageProps) {
             </section>
           ) : null}
 
-          {sections.includes("deductions") ? (
+          {ilCopy && sections.includes("deductions") ? (
+            <section
+              aria-labelledby="deductions-heading"
+              data-section="deductions"
+              className="max-w-3xl"
+            >
+              <h2
+                id="deductions-heading"
+                className="text-xl font-semibold tracking-tight text-foreground sm:text-2xl"
+              >
+                {ilCopy.exemptionHeading}
+              </h2>
+              <p className="mt-3 text-[15px] leading-relaxed text-muted">
+                {ilCopy.exemptionIntro}
+              </p>
+              <div className="mt-4 overflow-x-auto rounded-xl border border-border/80">
+                <table className="w-full border-collapse text-left text-[14px]">
+                  <caption className="sr-only">
+                    {state.name} exemption allowance by filing status
+                  </caption>
+                  <thead>
+                    <tr className="border-b border-border bg-stone-50 text-[12px] font-semibold text-zinc-700">
+                      <th scope="col" className="px-4 py-3">
+                        Filing status
+                      </th>
+                      <th scope="col" className="px-4 py-3">
+                        Exemption allowance
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {ilCopy.exemptionRows.map((row) => (
+                      <tr
+                        key={row.label}
+                        className="border-b border-border/70 last:border-0"
+                      >
+                        <td className="px-4 py-3 text-zinc-800">{row.label}</td>
+                        <td className="px-4 py-3 tabular-nums text-zinc-800">
+                          {row.amount}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </section>
+          ) : sections.includes("deductions") ? (
             <section
               aria-labelledby="deductions-heading"
               data-section="deductions"
