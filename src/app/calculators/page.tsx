@@ -15,7 +15,7 @@ import { SITE_NAME, SITE_URL } from "@/lib/site";
 const PAGE_PATH = "/calculators";
 const CANONICAL_URL = `${SITE_URL}${PAGE_PATH}`;
 const PAGE_TITLE = "All Calculators — CalcDaily";
-const PAGE_DESCRIPTION = `Directory of ${LIVE_CALCULATOR_COUNT} free CalcDaily calculators by category, with short plain-language descriptions.`;
+const PAGE_DESCRIPTION = `Browse all ${LIVE_CALCULATOR_COUNT} free CalcDaily calculators by category, covering finance, health, dates, maths, creators, home energy and everyday life, with instant results.`;
 
 export const metadata: Metadata = {
   title: { absolute: PAGE_TITLE },
