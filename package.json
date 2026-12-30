@@ -17,7 +17,8 @@
     "states:status": "node scripts/states-status.mjs",
     "states:new": "node scripts/states-new.mjs",
     "states:audit": "node scripts/states-audit.mjs",
-    "states:roster": "node scripts/generate-roster.mjs"
+    "states:roster": "node scripts/generate-roster.mjs",
+    "indexnow": "node scripts/indexnow.mjs"
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",
