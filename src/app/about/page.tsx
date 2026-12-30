@@ -19,7 +19,7 @@ const PAGE_PATH = "/about";
 const CANONICAL_URL = `${SITE_URL}${PAGE_PATH}`;
 const PAGE_TITLE = "About CalcDaily — Free Browser Calculators";
 const PAGE_DESCRIPTION =
-  "Who builds CalcDaily, how the calculators are checked, where data comes from, and how to report an error.";
+  "Learn who builds CalcDaily, how its free calculators are checked, where the data and formulas come from, and how to report an error or request a new tool.";
 
 /** Hand-counted from Vitest it() cases under src/lib in the repository. */
 const UNIT_TEST_COUNT = 391;
