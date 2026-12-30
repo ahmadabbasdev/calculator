@@ -9,7 +9,7 @@ const PAGE_PATH = "/disclaimer";
 const CANONICAL_URL = `${SITE_URL}${PAGE_PATH}`;
 const PAGE_TITLE = "Disclaimer — CalcDaily";
 const PAGE_DESCRIPTION =
-  "CalcDaily calculators provide estimates for general information only. Not tax, legal, medical, or financial advice.";
+  "CalcDaily calculators provide estimates for general information only, not tax, legal, medical, or financial advice. Confirm important decisions with a professional.";
 
 export const metadata: Metadata = {
   title: { absolute: PAGE_TITLE },
