@@ -10,7 +10,7 @@ const PAGE_PATH = "/contact";
 const CANONICAL_URL = `${SITE_URL}${PAGE_PATH}`;
 const PAGE_TITLE = "Contact CalcDaily";
 const PAGE_DESCRIPTION =
-  "Email CalcDaily about calculator errors, data corrections, or tool requests. No form — messages go to email only.";
+  "Contact CalcDaily by email to report a calculator error, suggest a data correction, or request a new free tool. Messages go to email only, with no contact form.";
 
 export const metadata: Metadata = {
   title: { absolute: PAGE_TITLE },
