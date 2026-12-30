@@ -10,7 +10,7 @@ const PAGE_PATH = "/terms";
 const CANONICAL_URL = `${SITE_URL}${PAGE_PATH}`;
 const PAGE_TITLE = "Terms of Use — CalcDaily";
 const PAGE_DESCRIPTION =
-  "Terms for using CalcDaily calculators: general information only, no professional advice, and limits of liability.";
+  "Read the terms for using CalcDaily calculators: general information only, no professional advice, acceptable use, and limits of liability for estimates.";
 
 export const metadata: Metadata = {
   title: { absolute: PAGE_TITLE },
